@@ -20,9 +20,45 @@ namespace WpfApp1.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
+        User user = new User();
         public AuthPage()
         {
             InitializeComponent();
+        }
+        public bool Auth(string login, string password)
+        {
+            var usInDB = Core.Context.User.FirstOrDefault(u  => u.Login == login);
+            if (usInDB == null)
+            {
+                MessageBox.Show("Такого пользователя нет в системе.");
+                return false;
+            }
+            if (usInDB.Login == login)
+            {
+                if (usInDB.Password == password)
+                {
+                    user = usInDB;
+                    return true;
+                }
+                else return false;
+            }
+            else return false;
+        }
+
+        private void AuthEnterButton_Click(object sender, RoutedEventArgs e)
+        {
+            if(!Auth(LoginText.Text, PasswordText.Password))
+            {
+                MessageBox.Show("Ошибка входа! Проверьте правильность данных!", "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                MessageBox.Show("Успешный вход! Добро пожаловать!", "Вход удался", MessageBoxButton.OK, MessageBoxImage.Information);
+                if (user != null)
+                {
+                    NavigationService.Navigate(new CatalogPage(user));
+                }
+            }
         }
     }
 }

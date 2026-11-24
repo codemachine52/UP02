@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5c18919233814432a7da36426b52a063" Name="Diagram1">
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Category" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Manufacturer" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Order" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.OrderPickUpPoint" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Role" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Status" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_BicycleModel.User" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_Product_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_Order_OrderPickUpPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_Order_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_Order_User" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_OrderProduct_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_OrderProduct_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_Product_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_BicycleModel.FK_User_Role" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
