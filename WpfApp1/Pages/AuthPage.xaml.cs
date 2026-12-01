@@ -27,31 +27,37 @@ namespace WpfApp1.Pages
         }
         public bool Auth(string login, string password)
         {
-            var usInDB = Core.Context.User.FirstOrDefault(u  => u.Login == login);
-            if (usInDB == null)
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Такого пользователя нет в системе.");
+                MessageBox.Show("Пожалуйста, заполните все необходимые поля.", "Ошибка входа с пустыми полями", MessageBoxButton.OKCancel, MessageBoxImage.Warning)
+            }
+            try
+            {
+                var usInDB = Core.Context.User.FirstOrDefault(u => u.Login == login);
+                if (usInDB == null || usInDB.Login != login)
+                {
+                    MessageBox.Show("Такого пользователя нет в системе. Проверьте правильность логина", "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
+                }
+                if (usInDB.Password != password)
+                {
+                    MessageBox.Show("Пароль не совпадает. Проверьте правильность данных", "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
+
+                }
+                user = usInDB;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка обращения к базе данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
-            if (usInDB.Login == login)
-            {
-                if (usInDB.Password == password)
-                {
-                    user = usInDB;
-                    return true;
-                }
-                else return false;
-            }
-            else return false;
         }
 
         private void AuthEnterButton_Click(object sender, RoutedEventArgs e)
         {
-            if(!Auth(LoginText.Text, PasswordText.Password))
-            {
-                MessageBox.Show("Ошибка входа! Проверьте правильность данных!", "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
+            if(Auth(LoginText.Text, PasswordText.Password))
             {
                 MessageBox.Show("Успешный вход! Добро пожаловать!", "Вход удался", MessageBoxButton.OK, MessageBoxImage.Information);
                 if (user != null)

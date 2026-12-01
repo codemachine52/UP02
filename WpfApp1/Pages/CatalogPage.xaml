@@ -34,9 +34,9 @@
                 <TextBox x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged" Margin="10,0,10,0" MinWidth="170" VerticalAlignment="Center"></TextBox>
                 <TextBlock Text="Скидка: " Style="{StaticResource BasicTextStyle}" VerticalAlignment="Center"/>
                 <ComboBox x:Name="DiscountComboBox" VerticalAlignment="Center" Margin="10,0,0,0" SelectionChanged="DiscountComboBox_SelectionChanged" SelectedIndex="0">
-                    <ComboBoxItem Content="Все диапозоны"></ComboBoxItem>
+                    <ComboBoxItem Content="Все диапазоны"></ComboBoxItem>
                     <ComboBoxItem Content="0-11,99%"></ComboBoxItem>
-                    <ComboBoxItem Content="12-18,99%,"></ComboBoxItem>
+                    <ComboBoxItem Content="12-18,99%"></ComboBoxItem>
                     <ComboBoxItem Content="19% и более"></ComboBoxItem>
                 </ComboBox>
                 <TextBlock Text="Сортировка: " Margin="20,0,0,0" Style="{StaticResource BasicTextStyle}" VerticalAlignment="Center"/>

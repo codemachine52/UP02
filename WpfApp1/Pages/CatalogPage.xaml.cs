@@ -62,7 +62,7 @@ namespace WpfApp1.Pages
 
         private void UpdateProducts()
         {
-            if (ProductsList == null || SortComboBox == null || SortComboBox == null)
+            if (ProductsList == null || DiscountComboBox == null || SortComboBox == null)
             {
                 return;
             }
@@ -72,8 +72,8 @@ namespace WpfApp1.Pages
             if (!String.IsNullOrWhiteSpace(search))
             {
                 result = result.Where(r => (r.Name ?? "").ToLower().Contains(search) ||
-                (r.Manufacturer.Name ?? "").ToLower().Contains(search) ||
-                (r.Supplier.Name ?? "").ToLower().Contains(search) || 
+                (r.ManufacturerName ?? "").ToLower().Contains(search) ||
+                (r.SupplierName ?? "").ToLower().Contains(search) || 
                 (r.CategoryName ?? "").ToLower().Contains(search) ||
                 (r.Description ?? "").ToLower().Contains(search) ||
                 (r.UnitOfMeasurement ?? "").ToLower().Contains(search)
