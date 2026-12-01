@@ -60,5 +60,10 @@ namespace WpfApp1.Pages
                 }
             }
         }
+
+        private void GuestEnterButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new CatalogPage());
+        }
     }
 }

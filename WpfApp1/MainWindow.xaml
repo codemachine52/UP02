@@ -8,6 +8,6 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Source="Pages/AuthPage.xaml"/>
-        <Button x:Name="BackButton" HorizontalAlignment="Left" VerticalAlignment="Bottom" Content="Назад" Margin="20" Padding="5" Width="70" Click="BackButton_Click"/>
+        <Button x:Name="BackButton" HorizontalAlignment="Left" VerticalAlignment="Bottom" Content="Назад" Margin="20" Padding="5" Width="70" Click="BackButton_Click" Visibility="Collapsed"/>
     </Grid>
 </Window>

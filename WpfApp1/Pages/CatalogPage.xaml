@@ -13,35 +13,54 @@
             <RowDefinition Height="50"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
-        <ListView x:Name="ProductsList" Grid.Row="1">
+        <ListView x:Name="ProductsList" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border>
+                    <Border Background="Transparent" BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,10">
                         <Grid>
                             <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"></ColumnDefinition>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="120"></ColumnDefinition>
-                                <ColumnDefinition></ColumnDefinition>
-                                <ColumnDefinition></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" BorderBrush="Black">
-                                <Image Source="{Binding Image, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"/>
+                            <Border Grid.Column="0" Margin="10,5,0,5" Background="Transparent" BorderBrush="Gray" BorderThickness="1">
+                                <Image Source="{Binding Photo, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"/>
                             </Border>
-                            <Border Grid.Column="1" BorderBrush="Black">
-                                <StackPanel>
+                            <Border Grid.Column="1" Margin="10,5,0,5" Background="Transparent" BorderBrush="Gray" BorderThickness="1">
+                                <StackPanel Margin="5,5,0,5">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding CategoryName}"/>
+                                        <TextBlock Text=" | "/>
                                         <TextBlock Text="{Binding Name}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Description}"/>
-                                    <TextBlock Text="{Binding ManufacturerName}"/>
-                                    <TextBlock Text="{Binding SupplierName}"/>
-                                    <TextBlock Text="{Binding Price}"/>
-                                    <TextBlock Text="{Binding UnitOfMeasurement}"/>
-                                    <TextBlock Text="{Binding Quantity}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Описание: "/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Description}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Производитель: "/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding ManufacturerName}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Поставщик: "/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding SupplierName}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Цена: "/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Price}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Единица измерения: "/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding UnitOfMeasurement}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Количество на складе: "/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Quantity}"/>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="2" BorderBrush="Black">
-                                <TextBlock Text="{Binding Discount}"/>
+                            <Border Grid.Column="2" Margin="5,5,0,5" Background="Transparent" BorderBrush="Gray" BorderThickness="1">
+                                <TextBlock Text="{Binding DiscountString}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Grid>
                     </Border>

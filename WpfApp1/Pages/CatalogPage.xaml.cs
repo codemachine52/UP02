@@ -28,5 +28,10 @@ namespace WpfApp1.Pages
             ProductsList.ItemsSource = _products;
             _user = us;
         }
+        public CatalogPage()
+        {
+            InitializeComponent();
+            ProductsList.ItemsSource = _products;
+        }
     }
 }

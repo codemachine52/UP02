@@ -29,6 +29,7 @@ namespace WpfApp1
         {
             if (MainFrame.CanGoBack)
             {
+                BackButton.Visibility = Visibility.Visible;
                 MainFrame.GoBack();
             }
         }
