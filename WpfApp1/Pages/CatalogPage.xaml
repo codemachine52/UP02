@@ -54,7 +54,7 @@
         <ListView x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,10">
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,10" Style="{StaticResource DiscountBorder}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="130"></ColumnDefinition>
@@ -94,7 +94,7 @@
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
-                            <Border Style="{StaticResource DiscountBorder}" Grid.Column="2" Margin="5,5,0,5" BorderBrush="Gray" BorderThickness="1">
+                            <Border Grid.Column="2" Margin="5,5,0,5" BorderBrush="Gray" BorderThickness="1">
                                 <TextBlock x:Name="DiscountTextBlock" Text="{Binding DiscountString}" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Grid>

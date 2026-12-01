@@ -69,5 +69,12 @@ namespace WpfApp1
                 return $"{CategoryName} | {Name}";
             }
         }
+        public bool IsOutOfStock
+        {
+            get
+            {
+                return Quantity == 0;
+            }
+        }
     }
 }

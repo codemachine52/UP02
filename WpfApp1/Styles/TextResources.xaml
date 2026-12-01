@@ -41,9 +41,13 @@
         <Setter Property="Background" Value="{StaticResource MainColorBrush}"></Setter>
     </Style>
     <Style x:Key="DiscountBorder" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource MainColorBrush}"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
                 <Setter Property="Background" Value="{StaticResource DiscountColorBrush}"></Setter>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                <Setter Property="Background" Value="Gray"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>

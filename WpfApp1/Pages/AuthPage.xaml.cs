@@ -29,7 +29,8 @@ namespace WpfApp1.Pages
         {
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Пожалуйста, заполните все необходимые поля.", "Ошибка входа с пустыми полями", MessageBoxButton.OKCancel, MessageBoxImage.Warning)
+                MessageBox.Show("Пожалуйста, заполните все необходимые поля.", "Ошибка входа с пустыми полями", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
             }
             try
             {
