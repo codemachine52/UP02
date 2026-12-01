@@ -13,54 +13,61 @@
             <RowDefinition Height="50"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="10,0,0,0" Text="ВелосипедДрайв" Foreground="{StaticResource MainColorBrush}" Style="{StaticResource HeaderTextStyle}" VerticalAlignment="Center"/>
+                <Image Source="/Images/icon.jpg" HorizontalAlignment="Left" Margin="10"/>
+            </StackPanel>
+            
+        </Border>
         <ListView x:Name="ProductsList" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border Background="Transparent" BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,10">
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,10">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="130"></ColumnDefinition>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="120"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Margin="10,5,0,5" Background="Transparent" BorderBrush="Gray" BorderThickness="1">
+                            <Border Grid.Column="0" Margin="10,5,0,5" BorderBrush="Gray" BorderThickness="1">
                                 <Image Source="{Binding Photo, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"/>
                             </Border>
-                            <Border Grid.Column="1" Margin="10,5,0,5" Background="Transparent" BorderBrush="Gray" BorderThickness="1">
+                            <Border Grid.Column="1" Margin="10,5,0,5" BorderBrush="Gray" BorderThickness="1">
                                 <StackPanel Margin="5,5,0,5">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding CategoryName}"/>
+                                        <TextBlock Text="{Binding CategoryName}" Style="{StaticResource BasicTextStyle}"/>
                                         <TextBlock Text=" | "/>
-                                        <TextBlock Text="{Binding Name}"/>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Описание: "/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding Description}"/>
+                                        <TextBlock Text="Описание: " Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Description}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Производитель: "/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding ManufacturerName}"/>
+                                        <TextBlock Text="Производитель: " Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding ManufacturerName}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Поставщик: "/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding SupplierName}"/>
+                                        <TextBlock Text="Поставщик: " Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding SupplierName}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Цена: "/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding Price}"/>
+                                        <TextBlock Text="Цена: " Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Price}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Единица измерения: "/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding UnitOfMeasurement}"/>
+                                        <TextBlock Text="Единица измерения: " Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding UnitOfMeasurement}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Количество на складе: "/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding Quantity}"/>
+                                        <TextBlock Text="Количество на складе: " Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Quantity}" Style="{StaticResource BasicTextStyle}"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="2" Margin="5,5,0,5" Background="Transparent" BorderBrush="Gray" BorderThickness="1">
-                                <TextBlock Text="{Binding DiscountString}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Style="{StaticResource DiscountBorder}" Grid.Column="2" Margin="5,5,0,5" BorderBrush="Gray" BorderThickness="1">
+                                <TextBlock x:Name="DiscountTextBlock" Text="{Binding DiscountString}" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Grid>
                     </Border>

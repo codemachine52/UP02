@@ -36,5 +36,12 @@ namespace WpfApp1
                 return "Cкидка:" + Discount + "%";
             }
         }
+        public bool HasBigDiscount
+        {
+            get
+            {
+                return Discount > 15;
+            }
+        }
     }
 }

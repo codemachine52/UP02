@@ -8,7 +8,8 @@
     <SolidColorBrush x:Key="MainColorBrush" Color="{StaticResource MainColor}"/>
     <SolidColorBrush x:Key="AccentColorBrush" Color="{StaticResource AccentColor}"/>
     <SolidColorBrush x:Key="AdditionalColorBrush" Color="{StaticResource AdditionalColor}"/>
-    
+    <SolidColorBrush x:Key="DiscountColorBrush" Color="{StaticResource DiscountColor}"/>
+
     <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="22"></Setter>
         <Setter Property="FontFamily" Value="Arial"></Setter>
@@ -16,18 +17,25 @@
         <Setter Property="Foreground" Value="Black"/>
     </Style>
     <Style x:Key="BasicTextStyle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="16"></Setter>
+        <Setter Property="FontSize" Value="14"></Setter>
         <Setter Property="FontFamily" Value="Arial"></Setter>
         <Setter Property="Foreground" Value="Black"/>
     </Style>
     <Style TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource AdditionalColorBrush}"></Setter>
+        <Setter Property="Background" Value="{StaticResource MainColorBrush}"></Setter>
+    </Style>
+    <Style x:Key="DiscountBorder" TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
+                <Setter Property="Background" Value="{StaticResource DiscountColorBrush}"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
     <Style TargetType="Button">
         <Setter Property="Background" Value="{StaticResource AccentColorBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource MainColorBrush}"/>
         <Setter Property="FontFamily" Value="Arial"/>
-        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontSize" Value="14"/>
         <Setter Property="Padding" Value="5"/>
     </Style>
 </ResourceDictionary>
