@@ -33,7 +33,7 @@ namespace WpfApp1
         {
             get
             {
-                return "Cкидка:" + Discount + "%";
+                return $"Скидка: {Discount}%";
             }
         }
         public bool HasBigDiscount
@@ -41,6 +41,32 @@ namespace WpfApp1
             get
             {
                 return Discount > 15;
+            }
+        }
+        public bool HasDiscount
+        {
+            get
+            {
+                return Discount > 0;
+            }
+        }
+        public string FinalPrice
+        {
+            get
+            {
+                if (Discount > 0)
+                {
+                    decimal result = Price - ((Price / 100) * Discount);
+                    return $"{result:0.##}";
+                }
+                return string.Empty;
+            }
+        }
+        public string ProductHeader
+        {
+            get
+            {
+                return $"{CategoryName} | {Name}";
             }
         }
     }

@@ -21,6 +21,22 @@
         <Setter Property="FontFamily" Value="Arial"></Setter>
         <Setter Property="Foreground" Value="Black"/>
     </Style>
+    <Style x:Key="OldPrice" TargetType="TextBlock" BasedOn="{StaticResource BasicTextStyle}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                <Setter Property="Foreground" Value="Red"></Setter>
+                <Setter Property="TextDecorations" Value="Strikethrough"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="NewPrice" TargetType="TextBlock" BasedOn="{StaticResource BasicTextStyle}">
+        <Setter Property="Visibility" Value="Collapsed"></Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                <Setter Property="Visibility" Value="Visible"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
     <Style TargetType="Border">
         <Setter Property="Background" Value="{StaticResource MainColorBrush}"></Setter>
     </Style>

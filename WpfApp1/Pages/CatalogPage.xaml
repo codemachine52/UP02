@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:WpfApp1.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="CatalogPage">
+      Title="Каталог">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -14,12 +14,21 @@
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Margin="10,0,0,0" Text="ВелосипедДрайв" Foreground="{StaticResource MainColorBrush}" Style="{StaticResource HeaderTextStyle}" VerticalAlignment="Center"/>
-                <Image Source="/Images/icon.jpg" HorizontalAlignment="Left" Margin="10"/>
-            </StackPanel>
-            
+            <Grid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <TextBlock Margin="10,0,0,0" Text="ВелосипедДрайв" Foreground="{StaticResource MainColorBrush}" Style="{StaticResource HeaderTextStyle}" VerticalAlignment="Center"/>
+                    <Image Source="/Images/icon.jpg" HorizontalAlignment="Left" Margin="10"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="UserNameTextBlock" Style="{StaticResource BasicTextStyle}" VerticalAlignment="Center" Foreground="White" Text="{Binding Name}" Margin="0,0,20,0" Visibility="Collapsed"/>
+                    <Button x:Name="OrdersShowButton" Content="Заказы" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed" Click="OrdersShowButton_Click"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
         </Border>
+
         <ListView x:Name="ProductsList" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
@@ -30,20 +39,16 @@
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="120"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Margin="10,5,0,5" BorderBrush="Gray" BorderThickness="1">
+                            <Border Grid.Column="0" Margin="10,5,0,5" BorderBrush="Gray" Background="Transparent" BorderThickness="1">
                                 <Image Source="{Binding Photo, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"/>
                             </Border>
-                            <Border Grid.Column="1" Margin="10,5,0,5" BorderBrush="Gray" BorderThickness="1">
-                                <StackPanel Margin="5,5,0,5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding CategoryName}" Style="{StaticResource BasicTextStyle}"/>
-                                        <TextBlock Text=" | "/>
-                                        <TextBlock Text="{Binding Name}" Style="{StaticResource BasicTextStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Описание: " Style="{StaticResource BasicTextStyle}"/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding Description}" Style="{StaticResource BasicTextStyle}"/>
-                                    </StackPanel>
+                            <Border Grid.Column="1" Margin="10,5,0,5" BorderBrush="Gray" BorderThickness="1" Background="Transparent">
+                                <StackPanel Margin="5">
+                                    <TextBlock Style="{StaticResource BasicTextStyle}" Text="{Binding ProductHeader}" TextWrapping="Wrap"/>
+                                    <TextBlock Style="{StaticResource BasicTextStyle}" TextWrapping="Wrap">
+                                        <Run Text="Описание: "/>
+                                        <Run Text="{Binding Description}"/>
+                                    </TextBlock>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Производитель: " Style="{StaticResource BasicTextStyle}"/>
                                         <TextBlock Margin="5,0,0,0" Text="{Binding ManufacturerName}" Style="{StaticResource BasicTextStyle}"/>
@@ -54,7 +59,8 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Цена: " Style="{StaticResource BasicTextStyle}"/>
-                                        <TextBlock Margin="5,0,0,0" Text="{Binding Price}" Style="{StaticResource BasicTextStyle}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding Price}" Style="{StaticResource OldPrice}"/>
+                                        <TextBlock Margin="5,0,0,0" Text="{Binding FinalPrice}" Style="{StaticResource NewPrice}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Единица измерения: " Style="{StaticResource BasicTextStyle}"/>

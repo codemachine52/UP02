@@ -25,13 +25,38 @@ namespace WpfApp1.Pages
         public CatalogPage(User us)
         {
             InitializeComponent();
-            ProductsList.ItemsSource = _products;
             _user = us;
+            this.DataContext = _user;
+            LoadData();
+            
         }
         public CatalogPage()
         {
             InitializeComponent();
+            LoadData();
+        }
+        private void LoadData()
+        {
             ProductsList.ItemsSource = _products;
+            if (_user != null && _user.Role != null)
+            {
+                LogoutButton.Visibility = Visibility.Visible;
+                UserNameTextBlock.Visibility = Visibility.Visible;
+                if (_user.RoleID == 3 || _user.RoleID == 4)
+                {
+                    OrdersShowButton.Visibility = Visibility.Visible;
+                }
+            }
+        }
+
+        private void OrdersShowButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrdersPage(_user));
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AuthPage());
         }
     }
 }

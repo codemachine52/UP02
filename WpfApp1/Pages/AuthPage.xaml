@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:WpfApp1.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AuthPage">
+      Title="Авторизация">
 
     <Grid Background="{StaticResource MainColorBrush}">
         <TextBlock Text="Авторизация" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="20" Style="{StaticResource HeaderTextStyle}"/>

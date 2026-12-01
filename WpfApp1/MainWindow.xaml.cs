@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp1.Pages;
 
 namespace WpfApp1
 {
@@ -29,8 +30,28 @@ namespace WpfApp1
         {
             if (MainFrame.CanGoBack)
             {
-                BackButton.Visibility = Visibility.Visible;
                 MainFrame.GoBack();
+            }
+        }
+
+        private void MainFrame_ContentRendered(object sender, EventArgs e)
+        {
+            if(MainFrame.Content is AuthPage)
+            {
+                BackButton.Visibility = Visibility.Collapsed;
+                while (MainFrame.CanGoBack)
+                {
+                    // Очищаем историю переходов, чтобы после "Выйти" нельзя было вернуться назад в аккаунт
+                    MainFrame.RemoveBackEntry();
+                }
+            }
+            else
+            {
+                BackButton.Visibility = Visibility.Visible;
+            }
+            if(MainFrame.Content is Page currentPage)
+            {
+                this.Title = currentPage.Title;
             }
         }
     }
