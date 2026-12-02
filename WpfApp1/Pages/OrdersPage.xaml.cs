@@ -21,10 +21,18 @@ namespace WpfApp1.Pages
     public partial class OrdersPage : Page
     {
         User _user = new User();
+        List<Order> orders = Core.Context.Order.ToList();
         public OrdersPage(User us)
         {
             InitializeComponent();
             _user = us;
+            OrderList.ItemsSource = orders;
+            LogoutButton.Visibility = Visibility.Visible;
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AuthPage());
         }
     }
 }

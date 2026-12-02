@@ -9,6 +9,63 @@
       Title="Заказы">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <TextBlock Margin="10,0,0,0" Text="ВелосипедДрайв" Foreground="{StaticResource MainColorBrush}" Style="{StaticResource HeaderTextStyle}" VerticalAlignment="Center"/>
+                    <Image Source="/Images/icon.jpg" HorizontalAlignment="Left" Margin="10"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="UserNameTextBlock" Style="{StaticResource BasicTextStyle}" VerticalAlignment="Center" Foreground="White" Text="{Binding Name}" Margin="0,0,20,0" Visibility="Collapsed"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <ListView x:Name="OrderList" Grid.Row="1" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition Width="110"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
+                            <StackPanel>
+                                <TextBlock>
+                                    <Run Text="Артикул заказа: "></Run>
+                                    <Run Text="{Binding OrderArticle}"></Run>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Статус заказа: "></Run>
+                                    <Run Text="{Binding Order.Status.Name}"></Run>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Адрес ПВЗ: "></Run>
+                                    <Run Text="{Binding Order.OrderPickUpPoint.Address}"></Run>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Дата заказа: "></Run>
+                                    <Run Text="{Binding OrderDate}"></Run>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                            <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5">
+                                    <TextBlock Text="Дата доставки:" />
+                                    <TextBlock Text="{Binding DeliveryDate}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </Grid>
 </Page>
