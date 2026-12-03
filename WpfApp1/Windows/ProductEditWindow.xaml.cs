@@ -67,5 +67,80 @@ namespace WpfApp1.Windows
         {
 
         }
+
+        private void ProductSaveChangesButton_Click(object sender, RoutedEventArgs e)
+        {
+            CheckAndSaveData();
+            try
+            {
+                Core.Context.SaveChanges();
+                MessageBox.Show("Спасибо! Данные успешно сохранены в базе.", "Удачное сохранение данных", MessageBoxButton.OK, MessageBoxImage.Information);
+                DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Произошла ошибка: {ex.Message}. Устраните ее и попробуйте еще раз.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CheckAndSaveData()
+        {
+            if (String.IsNullOrWhiteSpace(ProductArticleBox.Text) || String.IsNullOrWhiteSpace(ProductNameBox.Text) ||
+                String.IsNullOrWhiteSpace(ProductUnitBox.Text) || String.IsNullOrWhiteSpace(ProductDescriptionBox.Text) || 
+                !int.TryParse(ProductDiscountBox.Text, out var productDiscount) || !int.TryParse(ProductQuantityBox.Text, out var productQuantity) ||
+                !int.TryParse(ProductPriceBox.Text, out var productPrice) || productDiscount < 0 || productQuantity < 0 || productPrice < 0 ||
+                CategoryComboBox.SelectedItem == null || ManufacturerComboBox.SelectedItem == null ||
+                SupplierComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Введите корректные значения! Убедитесь, что все поля заполнены, а также числа неотрицательные и целые.", "Ошибка заполнения данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            _product.Name = ProductNameBox.Text;
+            _product.Description = ProductDescriptionBox.Text;
+            _product.Article = ProductArticleBox.Text;
+            _product.UnitOfMeasurement = ProductUnitBox.Text;
+            _product.Price = productPrice;
+            _product.Discount = productDiscount;
+            _product.Quantity = productQuantity;
+            if(CategoryComboBox.SelectedItem is Category selectedCategory)
+            {
+                if(selectedCategory != null)
+                {
+                    _product.Category = selectedCategory;
+                }
+            }
+            if (SupplierComboBox.SelectedItem is Supplier selectedSupplier)
+            {
+                if (selectedSupplier != null)
+                {
+                    _product.Supplier = selectedSupplier;
+                }
+            }
+            if (ManufacturerComboBox.SelectedItem is Manufacturer selectedManufacturer)
+            {
+                if (selectedManufacturer != null)
+                {
+                    _product.Manufacturer = selectedManufacturer;
+                }
+            }
+        }
+
+        private void EditProductBackButton_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if(DialogResult == true)
+            {
+                return;
+            }
+            var result = MessageBox.Show("Вы уверены, что хотите вернуться назад без сохранения изменений?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes)
+            {
+                e.Cancel = true;
+            }
+        }
     }
 }

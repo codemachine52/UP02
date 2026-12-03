@@ -30,7 +30,11 @@ namespace WpfApp1
         {
             if (MainFrame.CanGoBack)
             {
-                MainFrame.GoBack();
+                var result = MessageBox.Show("Вы уверены, что хотите вернуться назад?", "Подтверждение возвращения", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    MainFrame.GoBack();
+                }
             }
         }
 
@@ -55,9 +59,13 @@ namespace WpfApp1
             }
         }
 
-        private void MainFrame_ContextMenuClosing(object sender, ContextMenuEventArgs e)
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
-
+            var result = MessageBox.Show("Вы уверены, что хотите выйти из приложения?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }
