@@ -133,5 +133,19 @@ namespace WpfApp1.Pages
         {
             UpdateProducts();
         }
+
+        private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if(_user ==  null || _user.Role != null)
+            {
+                ProductsList.SelectedItem = null;
+                return;
+            }
+            if(!(ProductsList.SelectedItem is Product))
+            {
+                return;
+            }
+            ProductsList.SelectedItem = null;
+        }
     }
 }

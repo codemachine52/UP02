@@ -29,11 +29,11 @@
         <ListView x:Name="OrderList" Grid.Row="1" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Black" BorderThickness="1">
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="0,7,0,0">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition></ColumnDefinition>
-                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="160"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                         <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
                             <StackPanel Margin="10,5">
@@ -59,7 +59,7 @@
                             <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5">
                                     <TextBlock Text="Дата доставки:" HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
-                                    <TextBlock Text="{Binding DeliveryDate}" HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
+                                    <TextBlock Text="{Binding DeliveryDate}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
