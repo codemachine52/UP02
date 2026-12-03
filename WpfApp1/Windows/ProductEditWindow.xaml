@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:WpfApp1.Windows"
         mc:Ignorable="d"
         Title="Добавление/редактирование товара" Height="450" Width="800">
-    <Grid>
+    <Grid ScrollViewer.HorizontalScrollBarVisibility="Visible">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"></ColumnDefinition>
             <ColumnDefinition></ColumnDefinition>
@@ -22,33 +22,27 @@
             </Grid>
         </Border>
         <Border Grid.Column="2">
-            <StackPanel ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalAlignment="Stretch" Margin="10,10,10,0">
+            <StackPanel ScrollViewer.VerticalScrollBarVisibility="Visible" HorizontalAlignment="Stretch" Margin="10,10,10,0">
                 <TextBlock Text="Введите артикул товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductArticleBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите название товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductNameBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите единицу измерения товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductUnitBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите цену товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductPriceBox" Margin="5"></TextBox>
                 <TextBlock Text="Выберите поставщика товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <ComboBox x:Name="SupplierComboBox" Margin="10" SelectionChanged="SupplierComboBox_SelectionChanged">
-                    <ComboBoxItem Content="{Binding SupplierName}"/>
-                </ComboBox>
+                <ComboBox x:Name="SupplierComboBox" Margin="10" DisplayMemberPath="Name" SelectedValuePath="ID"></ComboBox>
                 <TextBlock Text="Выберите производителя товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <ComboBox x:Name="ManufacturerComboBox" Margin="10" SelectionChanged="ManufacturerComboBox_SelectionChanged">
-                    <ComboBoxItem Content="{Binding SupplierName}"/>
-                </ComboBox>
+                <ComboBox x:Name="ManufacturerComboBox" Margin="10" DisplayMemberPath="Name" SelectedValuePath="ID"></ComboBox>
                 <TextBlock Text="Выберите категорию товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <ComboBox x:Name="CategoryComboBox" Margin="10" SelectionChanged="CategoryComboBox_SelectionChanged">
-                    <ComboBoxItem Content="{Binding SupplierName}"/>
-                </ComboBox>
+                <ComboBox x:Name="CategoryComboBox" Margin="10" DisplayMemberPath="Name" SelectedValuePath="ID"></ComboBox>
                 <TextBlock Text="Введите скидку товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductDiscountBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите количество товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductQuantityBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите описание товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox Margin="5"></TextBox>
+                <TextBox x:Name="ProductDescriptionBox" Margin="5"></TextBox>
             </StackPanel>
         </Border>
     </Grid>

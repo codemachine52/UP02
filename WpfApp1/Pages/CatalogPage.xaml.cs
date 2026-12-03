@@ -47,6 +47,10 @@ namespace WpfApp1.Pages
                 {
                     OrdersShowButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
+                    if (_user.RoleID == 4)
+                    {
+                        AddProductButton.Visibility = Visibility.Visible;
+                    }
                 }
             }
             else
@@ -142,7 +146,7 @@ namespace WpfApp1.Pages
 
         private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if(_user ==  null || _user.Role != null)
+            if(_user ==  null || _user.Role == null || _user.RoleID != 4)
             {
                 ProductsList.SelectedItem = null;
                 return;
@@ -153,7 +157,20 @@ namespace WpfApp1.Pages
             }
             ProductsList.SelectedItem = null;
 
-            var editWindow = new ProductEditWindow(prod).ShowDialog();
+            var editWindow = new Windows.ProductEditWindow(prod);
+            if (editWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
+        }
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            var addWindow = new Windows.ProductEditWindow();
+            if (addWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
         }
     }
 }

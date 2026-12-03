@@ -19,31 +19,45 @@ namespace WpfApp1.Windows
     /// </summary>
     public partial class ProductEditWindow : Window
     {
+        Product _product = null;
         public ProductEditWindow(Product prod)
         {
             InitializeComponent();
+            _product = prod;
+            LoadData();
         }
         public ProductEditWindow()
         {
             InitializeComponent();
         }
-
+        private void LoadData()
+        {
+            if (_product != null)
+            {
+                this.DataContext = _product;
+                ProductArticleBox.Text = _product.Article;
+                ProductNameBox.Text = _product.Name;
+                ProductUnitBox.Text = _product.UnitOfMeasurement;
+                ProductDiscountBox.Text = _product.Discount.ToString();
+                ProductQuantityBox.Text = _product.Quantity.ToString();
+                ProductDescriptionBox.Text = _product.Description;
+                ProductPriceBox.Text = _product.Price.ToString();
+                try
+                {
+                    CategoryComboBox.ItemsSource = Core.Context?.Category.ToList();
+                    CategoryComboBox.SelectedIndex = _product.CategoryID;
+                    ManufacturerComboBox.ItemsSource = Core.Context?.Manufacturer.ToList();
+                    ManufacturerComboBox.SelectedIndex = _product.ManufacturerID;
+                    SupplierComboBox.ItemsSource = Core.Context?.Supplier.ToList();
+                    SupplierComboBox.SelectedIndex = _product.SupplierID;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка {ex.Message}.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
         private void SelectProductImageButton_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void SupplierComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-
-        }
-
-        private void ManufacturerComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-
-        }
-
-        private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
 
         }

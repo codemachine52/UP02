@@ -49,6 +49,7 @@
                     <ComboBoxItem Content="Скидка (по возрастанию)"></ComboBoxItem>
                     <ComboBoxItem Content="Скидка (по убыванию)"></ComboBoxItem>
                 </ComboBox>
+                <Button x:Name="AddProductButton" Content="Добавить товар" HorizontalAlignment="Right" Margin="15,5,0,5" Visibility="Collapsed" Click="AddProductButton_Click"/>
             </WrapPanel>
         </Border>
         <ListView x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="ProductsList_SelectionChanged">
