@@ -26,8 +26,10 @@ namespace WpfApp1.Pages
         {
             InitializeComponent();
             _user = us;
+            this.DataContext = _user;
             OrderList.ItemsSource = orders;
             LogoutButton.Visibility = Visibility.Visible;
+            UserNameTextBlock.Visibility = Visibility.Visible;
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)

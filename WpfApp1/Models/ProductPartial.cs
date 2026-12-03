@@ -62,6 +62,18 @@ namespace WpfApp1
                 return string.Empty;
             }
         }
+        public decimal FinalPriceDecimal
+        {
+            get
+            {
+                if (Discount > 0)
+                {
+                    decimal result = Price - ((Price / 100) * Discount);
+                    return result;
+                }
+                else return Price;
+            }
+        }
         public string ProductHeader
         {
             get

@@ -110,10 +110,10 @@ namespace WpfApp1.Pages
                     result = result.OrderByDescending(r => r.Quantity);
                     break;
                 case 3:
-                    result = result.OrderBy(r => r.Price);
+                    result = result.OrderBy(r => r.FinalPriceDecimal);
                     break;
                 case 4:
-                    result = result.OrderByDescending(r => r.Price);
+                    result = result.OrderByDescending(r => r.FinalPriceDecimal);
                     break;
                 case 5:
                     result = result.OrderBy(r => r.Discount);

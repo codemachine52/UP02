@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:WpfApp1.Windows"
         mc:Ignorable="d"
         Title="Добавление/редактирование товара" Height="450" Width="800">
-    <Grid ScrollViewer.HorizontalScrollBarVisibility="Visible">
+    <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"></ColumnDefinition>
             <ColumnDefinition></ColumnDefinition>
@@ -21,8 +21,9 @@
                 <Button x:Name="SelectProductImageButton" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Выбрать изображение" Click="SelectProductImageButton_Click"/>
             </Grid>
         </Border>
-        <Border Grid.Column="2">
-            <StackPanel ScrollViewer.VerticalScrollBarVisibility="Visible" HorizontalAlignment="Stretch" Margin="10,10,10,0">
+        <Border Grid.Column="1">
+            <ScrollViewer VerticalScrollBarVisibility="Visible">
+            <StackPanel HorizontalAlignment="Stretch" Margin="10,10,10,0">
                 <TextBlock Text="Введите артикул товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
                 <TextBox x:Name="ProductArticleBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите название товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
@@ -44,6 +45,7 @@
                 <TextBlock Text="Введите описание товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
                 <TextBox x:Name="ProductDescriptionBox" Margin="5"></TextBox>
             </StackPanel>
+            </ScrollViewer>
         </Border>
     </Grid>
 </Window>

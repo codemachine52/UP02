@@ -45,11 +45,11 @@ namespace WpfApp1.Windows
                 try
                 {
                     CategoryComboBox.ItemsSource = Core.Context?.Category.ToList();
-                    CategoryComboBox.SelectedIndex = _product.CategoryID;
+                    CategoryComboBox.SelectedValue = _product.CategoryID;
                     ManufacturerComboBox.ItemsSource = Core.Context?.Manufacturer.ToList();
-                    ManufacturerComboBox.SelectedIndex = _product.ManufacturerID;
+                    ManufacturerComboBox.SelectedValue = _product.ManufacturerID;
                     SupplierComboBox.ItemsSource = Core.Context?.Supplier.ToList();
-                    SupplierComboBox.SelectedIndex = _product.SupplierID;
+                    SupplierComboBox.SelectedValue = _product.SupplierID;
                 }
                 catch (Exception ex)
                 {
