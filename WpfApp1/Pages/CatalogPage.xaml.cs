@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp1.Windows;
 
 namespace WpfApp1.Pages
 {
@@ -119,6 +120,11 @@ namespace WpfApp1.Pages
             }
             ProductsList.ItemsSource = result.ToList();
         }
+        private void RefreshProducts()
+        {
+            _products = Core.Context.Product.ToList();
+            UpdateProducts();
+        }
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateProducts();
@@ -141,11 +147,13 @@ namespace WpfApp1.Pages
                 ProductsList.SelectedItem = null;
                 return;
             }
-            if(!(ProductsList.SelectedItem is Product))
+            if(!(ProductsList.SelectedItem is Product prod))
             {
                 return;
             }
             ProductsList.SelectedItem = null;
+
+            var editWindow = new ProductEditWindow(prod).ShowDialog();
         }
     }
 }

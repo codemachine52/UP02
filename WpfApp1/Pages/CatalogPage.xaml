@@ -29,7 +29,7 @@
             </Grid>
         </Border>
         <Border x:Name="ToolsBorder" Grid.Row="1" Padding="10,5" Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal">
+            <WrapPanel Orientation="Horizontal">
                 <TextBlock Text="Поиск: " Style="{StaticResource BasicTextStyle}" VerticalAlignment="Center"/>
                 <TextBox x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged" Margin="10,0,10,0" MinWidth="170" VerticalAlignment="Center"></TextBox>
                 <TextBlock Text="Скидка: " Style="{StaticResource BasicTextStyle}" VerticalAlignment="Center"/>
@@ -49,7 +49,7 @@
                     <ComboBoxItem Content="Скидка (по возрастанию)"></ComboBoxItem>
                     <ComboBoxItem Content="Скидка (по убыванию)"></ComboBoxItem>
                 </ComboBox>
-            </StackPanel>
+            </WrapPanel>
         </Border>
         <ListView x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="ProductsList_SelectionChanged">
             <ListView.ItemTemplate>

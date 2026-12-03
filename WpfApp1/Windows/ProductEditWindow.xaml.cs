@@ -19,9 +19,33 @@ namespace WpfApp1.Windows
     /// </summary>
     public partial class ProductEditWindow : Window
     {
+        public ProductEditWindow(Product prod)
+        {
+            InitializeComponent();
+        }
         public ProductEditWindow()
         {
             InitializeComponent();
+        }
+
+        private void SelectProductImageButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void SupplierComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void ManufacturerComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
         }
     }
 }
