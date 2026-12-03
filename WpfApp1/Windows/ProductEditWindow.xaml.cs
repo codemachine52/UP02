@@ -20,16 +20,21 @@ namespace WpfApp1.Windows
     public partial class ProductEditWindow : Window
     {
         Product _product = null;
+        bool _isNew = false;
         public ProductEditWindow(Product prod)
         {
             InitializeComponent();
             _product = prod;
             LoadData();
+            Title = "Редактирование товара";
         }
         public ProductEditWindow()
         {
             InitializeComponent();
+            _isNew = true;
+            _product = new Product();
             LoadComboBoxes();
+            Title = "Добавление товара";
         }
         private void LoadData()
         {
@@ -52,11 +57,15 @@ namespace WpfApp1.Windows
             try
             {
                 CategoryComboBox.ItemsSource = Core.Context?.Category.ToList();
-                CategoryComboBox.SelectedValue = _product.CategoryID;
                 ManufacturerComboBox.ItemsSource = Core.Context?.Manufacturer.ToList();
-                ManufacturerComboBox.SelectedValue = _product.ManufacturerID;
                 SupplierComboBox.ItemsSource = Core.Context?.Supplier.ToList();
-                SupplierComboBox.SelectedValue = _product.SupplierID;
+
+                if (!_isNew)
+                {
+                    CategoryComboBox.SelectedValue = _product.CategoryID;
+                    ManufacturerComboBox.SelectedValue = _product.ManufacturerID;
+                    SupplierComboBox.SelectedValue = _product.SupplierID;
+                }
             }
             catch (Exception ex)
             {
@@ -70,9 +79,14 @@ namespace WpfApp1.Windows
 
         private void ProductSaveChangesButton_Click(object sender, RoutedEventArgs e)
         {
-            CheckAndSaveData();
+            if (!CheckAndSaveData()) return;
+
             try
             {
+                if (_isNew)
+                {
+                    Core.Context.Product.Add(_product);
+                }
                 Core.Context.SaveChanges();
                 MessageBox.Show("Спасибо! Данные успешно сохранены в базе.", "Удачное сохранение данных", MessageBoxButton.OK, MessageBoxImage.Information);
                 DialogResult = true;
@@ -80,20 +94,26 @@ namespace WpfApp1.Windows
             catch (Exception ex)
             {
                 MessageBox.Show($"Произошла ошибка: {ex.Message}. Устраните ее и попробуйте еще раз.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (_isNew)
+                {
+                    Core.Context.Product.Remove(_product);
+                }
+                return;
             }
         }
 
-        private void CheckAndSaveData()
+        private bool CheckAndSaveData()
         {
+            string priceText = ProductPriceBox.Text.Trim().Replace(".", ",");
             if (String.IsNullOrWhiteSpace(ProductArticleBox.Text) || String.IsNullOrWhiteSpace(ProductNameBox.Text) ||
                 String.IsNullOrWhiteSpace(ProductUnitBox.Text) || String.IsNullOrWhiteSpace(ProductDescriptionBox.Text) || 
                 !int.TryParse(ProductDiscountBox.Text, out var productDiscount) || !int.TryParse(ProductQuantityBox.Text, out var productQuantity) ||
-                !int.TryParse(ProductPriceBox.Text, out var productPrice) || productDiscount < 0 || productQuantity < 0 || productPrice < 0 ||
+                !decimal.TryParse(priceText, out var productPrice) || productDiscount < 0 || productDiscount > 100 || productQuantity < 0 || productPrice < 0 ||
                 CategoryComboBox.SelectedItem == null || ManufacturerComboBox.SelectedItem == null ||
                 SupplierComboBox.SelectedItem == null)
             {
-                MessageBox.Show("Введите корректные значения! Убедитесь, что все поля заполнены, а также числа неотрицательные и целые.", "Ошибка заполнения данных", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
+                MessageBox.Show("Введите корректные значения! Убедитесь, что все поля заполнены, а также числа неотрицательные и целые (кроме цены).", "Ошибка заполнения данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
             }
             _product.Name = ProductNameBox.Text;
             _product.Description = ProductDescriptionBox.Text;
@@ -102,27 +122,10 @@ namespace WpfApp1.Windows
             _product.Price = productPrice;
             _product.Discount = productDiscount;
             _product.Quantity = productQuantity;
-            if(CategoryComboBox.SelectedItem is Category selectedCategory)
-            {
-                if(selectedCategory != null)
-                {
-                    _product.Category = selectedCategory;
-                }
-            }
-            if (SupplierComboBox.SelectedItem is Supplier selectedSupplier)
-            {
-                if (selectedSupplier != null)
-                {
-                    _product.Supplier = selectedSupplier;
-                }
-            }
-            if (ManufacturerComboBox.SelectedItem is Manufacturer selectedManufacturer)
-            {
-                if (selectedManufacturer != null)
-                {
-                    _product.Manufacturer = selectedManufacturer;
-                }
-            }
+            _product.CategoryID = (int)CategoryComboBox.SelectedValue;
+            _product.SupplierID = (int)SupplierComboBox.SelectedValue;
+            _product.ManufacturerID = (int)ManufacturerComboBox.SelectedValue;
+            return true;
         }
 
         private void EditProductBackButton_Click(object sender, RoutedEventArgs e)
