@@ -33,33 +33,33 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition></ColumnDefinition>
-                                <ColumnDefinition Width="110"></ColumnDefinition>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                         <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
-                            <StackPanel>
-                                <TextBlock>
+                            <StackPanel Margin="10,5">
+                                    <TextBlock Style="{StaticResource BasicTextStyle}">
                                     <Run Text="Артикул заказа: "></Run>
-                                    <Run Text="{Binding OrderArticle}"></Run>
+                                    <Run Text="{Binding OrderArticle, Mode=OneWay}"></Run>
                                 </TextBlock>
-                                <TextBlock>
+                                    <TextBlock Style="{StaticResource BasicTextStyle}">
                                     <Run Text="Статус заказа: "></Run>
-                                    <Run Text="{Binding Order.Status.Name}"></Run>
+                                    <Run Text="{Binding OrderStatusName, Mode=OneWay}"></Run>
                                 </TextBlock>
-                                <TextBlock>
+                                    <TextBlock Style="{StaticResource BasicTextStyle}">
                                     <Run Text="Адрес ПВЗ: "></Run>
-                                    <Run Text="{Binding Order.OrderPickUpPoint.Address}"></Run>
+                                    <Run Text="{Binding OrderPickUpPointAddress, Mode=OneWay}"></Run>
                                 </TextBlock>
-                                <TextBlock>
+                                    <TextBlock Style="{StaticResource BasicTextStyle}">
                                     <Run Text="Дата заказа: "></Run>
-                                    <Run Text="{Binding OrderDate}"></Run>
+                                    <Run Text="{Binding OrderDate, Mode=OneWay}" ></Run>
                                 </TextBlock>
                             </StackPanel>
                         </Border>
 
                             <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5">
-                                    <TextBlock Text="Дата доставки:" />
-                                    <TextBlock Text="{Binding DeliveryDate}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Дата доставки:" HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
+                                    <TextBlock Text="{Binding DeliveryDate}" HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

@@ -48,6 +48,11 @@ namespace WpfApp1.Pages
                     ToolsBorder.Visibility = Visibility.Visible;
                 }
             }
+            else
+            {
+                UserNameTextBlock.Visibility= Visibility.Visible;
+                UserNameTextBlock.Text = "Гость";
+            }
         }
 
         private void OrdersShowButton_Click(object sender, RoutedEventArgs e)
