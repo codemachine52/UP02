@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Windows"
         mc:Ignorable="d"
-        Title="Добавление/редактирование товара" Height="450" Width="800">
+        Title="Добавление/редактирование товара" Height="600" Width="780" MinHeight="500" MinWidth="700">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"></ColumnDefinition>
@@ -14,20 +14,25 @@
         <Border Grid.Column="0">
             <Grid>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
                     <RowDefinition Height="200"></RowDefinition>
                     <RowDefinition Height="50"></RowDefinition>
                 </Grid.RowDefinitions>
-                <Image Grid.Row="0" Source="{Binding Photo, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"/>
-                <Button x:Name="SelectProductImageButton" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Выбрать изображение" Click="SelectProductImageButton_Click"/>
+                <TextBlock Grid.Row="0" x:Name="ProductIDBlock" Visibility="Collapsed" Margin="10" HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}">
+                        <Run Text="ID товара: "></Run>
+                        <Run Text="{Binding ID, Mode=OneWay}"></Run>
+                    </TextBlock>
+                <Image Grid.Row="1" Source="{Binding Photo, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"/>
+                <Button x:Name="SelectProductImageButton" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Выбрать изображение" Click="SelectProductImageButton_Click"/>
             </Grid>
         </Border>
         <Border Grid.Column="1">
             <ScrollViewer VerticalScrollBarVisibility="Visible">
             <StackPanel HorizontalAlignment="Stretch" Margin="10,10,10,0">
                 <TextBlock Text="Введите артикул товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductArticleBox" Margin="5"></TextBox>
+                <TextBox x:Name="ProductArticleBox" TextWrapping="Wrap" Margin="5"></TextBox>
                 <TextBlock Text="Введите название товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductNameBox" Margin="5"></TextBox>
+                <TextBox x:Name="ProductNameBox" TextWrapping="Wrap" Margin="5"></TextBox>
                 <TextBlock Text="Введите единицу измерения товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
                 <TextBox x:Name="ProductUnitBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите цену товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
@@ -43,7 +48,7 @@
                 <TextBlock Text="Введите количество товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
                 <TextBox x:Name="ProductQuantityBox" Margin="5"></TextBox>
                 <TextBlock Text="Введите описание товара" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductDescriptionBox" Margin="5"></TextBox>
+                <TextBox x:Name="ProductDescriptionBox" TextWrapping="Wrap" Margin="5"></TextBox>
             </StackPanel>
             </ScrollViewer>
         </Border>

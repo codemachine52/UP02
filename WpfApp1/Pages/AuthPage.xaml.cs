@@ -20,7 +20,7 @@ namespace WpfApp1.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
-        User user = new User();
+        User _user = new User();
         public AuthPage()
         {
             InitializeComponent();
@@ -46,7 +46,7 @@ namespace WpfApp1.Pages
                     return false;
 
                 }
-                user = usInDB;
+                _user = usInDB;
                 return true;
             }
             catch (Exception ex)
@@ -60,10 +60,10 @@ namespace WpfApp1.Pages
         {
             if(Auth(LoginText.Text, PasswordText.Password))
             {
-                MessageBox.Show("Успешный вход! Добро пожаловать!", "Вход удался", MessageBoxButton.OK, MessageBoxImage.Information);
-                if (user != null)
+                MessageBox.Show($"Успешный вход! Добро пожаловать, {_user.Name}", "Вход удался", MessageBoxButton.OK, MessageBoxImage.Information);
+                if (_user != null)
                 {
-                    NavigationService.Navigate(new CatalogPage(user));
+                    NavigationService.Navigate(new CatalogPage(_user));
                 }
             }
         }

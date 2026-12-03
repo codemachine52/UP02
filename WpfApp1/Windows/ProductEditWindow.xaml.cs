@@ -29,12 +29,14 @@ namespace WpfApp1.Windows
         public ProductEditWindow()
         {
             InitializeComponent();
+            LoadComboBoxes();
         }
         private void LoadData()
         {
             if (_product != null)
             {
                 this.DataContext = _product;
+                ProductIDBlock.Visibility = Visibility.Visible;
                 ProductArticleBox.Text = _product.Article;
                 ProductNameBox.Text = _product.Name;
                 ProductUnitBox.Text = _product.UnitOfMeasurement;
@@ -42,19 +44,23 @@ namespace WpfApp1.Windows
                 ProductQuantityBox.Text = _product.Quantity.ToString();
                 ProductDescriptionBox.Text = _product.Description;
                 ProductPriceBox.Text = _product.Price.ToString();
-                try
-                {
-                    CategoryComboBox.ItemsSource = Core.Context?.Category.ToList();
-                    CategoryComboBox.SelectedValue = _product.CategoryID;
-                    ManufacturerComboBox.ItemsSource = Core.Context?.Manufacturer.ToList();
-                    ManufacturerComboBox.SelectedValue = _product.ManufacturerID;
-                    SupplierComboBox.ItemsSource = Core.Context?.Supplier.ToList();
-                    SupplierComboBox.SelectedValue = _product.SupplierID;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Ошибка {ex.Message}.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                LoadComboBoxes();
+            }
+        }
+        private void LoadComboBoxes()
+        {
+            try
+            {
+                CategoryComboBox.ItemsSource = Core.Context?.Category.ToList();
+                CategoryComboBox.SelectedValue = _product.CategoryID;
+                ManufacturerComboBox.ItemsSource = Core.Context?.Manufacturer.ToList();
+                ManufacturerComboBox.SelectedValue = _product.ManufacturerID;
+                SupplierComboBox.ItemsSource = Core.Context?.Supplier.ToList();
+                SupplierComboBox.SelectedValue = _product.SupplierID;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка {ex.Message}.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void SelectProductImageButton_Click(object sender, RoutedEventArgs e)

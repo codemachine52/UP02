@@ -86,7 +86,8 @@ namespace WpfApp1.Pages
                 (r.SupplierName ?? "").ToLower().Contains(search) || 
                 (r.CategoryName ?? "").ToLower().Contains(search) ||
                 (r.Description ?? "").ToLower().Contains(search) ||
-                (r.UnitOfMeasurement ?? "").ToLower().Contains(search)
+                (r.UnitOfMeasurement ?? "").ToLower().Contains(search) ||
+                (r.Article?? "").ToLower().Contains(search)
                 );
             }
             switch (DiscountComboBox.SelectedIndex)

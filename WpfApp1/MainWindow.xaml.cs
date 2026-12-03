@@ -54,5 +54,10 @@ namespace WpfApp1
                 this.Title = currentPage.Title;
             }
         }
+
+        private void MainFrame_ContextMenuClosing(object sender, ContextMenuEventArgs e)
+        {
+
+        }
     }
 }
