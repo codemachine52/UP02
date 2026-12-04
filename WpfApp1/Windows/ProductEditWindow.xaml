@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Windows"
         mc:Ignorable="d"
-        Title="Добавление/редактирование товара" Height="600" Width="780" MinHeight="500" MinWidth="700" Closing="Window_Closing">
+        Title="Добавление/редактирование товара" Height="600" Width="780" MinHeight="500" MinWidth="700" Closing="Window_Closing" Icon="/Images/icon.jpg"
+        WindowStartupLocation="CenterOwner">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"></ColumnDefinition>

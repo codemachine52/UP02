@@ -106,24 +106,26 @@ namespace WpfApp1.Windows
             }
             if(!DateTime.TryParse(OrderDateBox.Text, out DateTime orderDate))
             {
-                MessageBox.Show("Ошибка преобразования даты", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Ошибка преобразования даты заказа.", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
-            _order.OrderDate = orderDate;
+            DateTime? orderDeliveryDate = null;
             if (!String.IsNullOrWhiteSpace(OrderDeliveryDateBox.Text))
             {
-                if (!DateTime.TryParse(OrderDeliveryDateBox.Text, out DateTime orderDeliveryDate))
+                if(!DateTime.TryParse(OrderDeliveryDateBox.Text, out DateTime parsedDelivery))
                 {
-                    MessageBox.Show("Ошибка преобразования даты", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Ошибка преобразования даты доставки.", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;
                 }
-                _order.DeliveryDate = orderDeliveryDate;
+                if(parsedDelivery < orderDate)
+                {
+                    MessageBox.Show("Ошибка введенных дат. Дата доставки не может быть раньше даты заказа.", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
+                }
+                orderDeliveryDate = parsedDelivery;
             }
-            else
-            {
-                _order.DeliveryDate = null;
-            }
-                string[] parts = OrderArticleBox.Text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).ToArray();
+            //разделение артикула заказа
+            string[] parts = OrderArticleBox.Text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).ToArray();
             if (parts.Length == 0 || parts.Length % 2 != 0) //пар должно быть четное кол-во: Артикул, количество...
             {
                 MessageBox.Show("Ошибка! Пар должно быть четное количество! Формат ввода: артикул товара, количество. Исправьте поле артикул заказа, пример: (A112T34, 4)",
@@ -152,6 +154,8 @@ namespace WpfApp1.Windows
                     ProductCount = count
                 });
             }
+            _order.OrderDate = orderDate;
+            _order.DeliveryDate = orderDeliveryDate;
             _order.StatusID = (int)OrderStatusCombo.SelectedValue;
             _order.OrderPickupPointID = (int)OrderPUPCombo.SelectedValue;
             _parsedProducts = tempProducts;
@@ -204,20 +208,21 @@ namespace WpfApp1.Windows
             {
                 return;
             }
-            var ordInOrderProduct = Core.Context.OrderProduct.Where(op => op.OrderID == _order.ID).ToList();
-            foreach(var item in ordInOrderProduct)
+            try
             {
-                Core.Context.OrderProduct.Remove(item);
+                var ordInOrderProduct = Core.Context.OrderProduct.Where(op => op.OrderID == _order.ID).ToList();
+                foreach (var item in ordInOrderProduct)
+                {
+                    Core.Context.OrderProduct.Remove(item);
+                }
+                Core.Context.Order.Remove(_order);
+                Core.Context.SaveChanges();
+                DialogResult = true;
             }
-            Core.Context.SaveChanges();
-
-            var order = Core.Context.Order.Where(o => o.ID == _order.ID).ToList();
-            foreach (var item in order)
+            catch (Exception ex)
             {
-                Core.Context.Order.Remove(item);
+                MessageBox.Show($"Ошибка удаления заказа: {ex.Message}", "Ошибка удаления заказа", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-            Core.Context.SaveChanges();
-            DialogResult = true;
         }
     }
 }

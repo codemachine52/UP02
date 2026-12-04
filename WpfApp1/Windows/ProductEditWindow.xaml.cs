@@ -100,6 +100,7 @@ namespace WpfApp1.Windows
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Ошибка загрузки файла: {ex.Message}", "Ошибка загрузки", MessageBoxButton.OK, MessageBoxImage.Error);
+                    _selectedImagePath = string.Empty;
                 }
             }
         }
@@ -110,7 +111,7 @@ namespace WpfApp1.Windows
                 string oldRelative = _product.Photo.TrimStart('/', '\\');
                 string oldFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, oldRelative);
 
-                if (!oldRelative.EndsWith("picture.png", StringComparison.OrdinalIgnoreCase)) //не удаляем заглушку
+                if (!oldRelative.EndsWith("picture.png", StringComparison.OrdinalIgnoreCase) && File.Exists(oldFullPath)) //не удаляем заглушку
                 {
                     File.Delete(oldFullPath);
                 }

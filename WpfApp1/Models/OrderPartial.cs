@@ -12,14 +12,14 @@ namespace WpfApp1
         {
             get
             {
-                return Status.Name;
+                return Status?.Name;
             }
         }
         public string OrderPickUpPointAddress
         {
             get
             {
-                return OrderPickUpPoint.Address;
+                return OrderPickUpPoint?.Address;
             }
         }
         public string OrderArticle
