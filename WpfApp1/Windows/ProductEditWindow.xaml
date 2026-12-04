@@ -55,7 +55,7 @@
                 </StackPanel>
             </ScrollViewer>
         </Border>
-        <Button x:Name="DeleteProductButton" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,0,10" Content="Удалить товар" Click="DeleteProductButton_Click"/>
+        <Button x:Name="DeleteProductButton" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,0,10" Content="Удалить товар" Click="DeleteProductButton_Click"/>
         <Button x:Name="ProductSaveChangesButton" Grid.Column="1"  HorizontalAlignment="Right" VerticalAlignment="Bottom" Content="Сохранить" Margin="10" Click="ProductSaveChangesButton_Click"/>
         <Button x:Name="EditProductBackButton" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Content="Назад" Margin="10" Click="EditProductBackButton_Click"/>
     </Grid>

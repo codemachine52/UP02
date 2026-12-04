@@ -45,6 +45,7 @@ namespace WpfApp1.Windows
             {
                 this.DataContext = _product;
                 ProductIDBlock.Visibility = Visibility.Visible;
+                DeleteProductButton.Visibility = Visibility.Visible;
                 ProductArticleBox.Text = _product.Article;
                 ProductNameBox.Text = _product.Name;
                 ProductUnitBox.Text = _product.UnitOfMeasurement;

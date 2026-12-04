@@ -11,6 +11,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
@@ -26,7 +27,8 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <ListView x:Name="OrderList" Grid.Row="1" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
+        <Button x:Name="CreateNewOrderButton" Grid.Row="1" HorizontalAlignment="Left" Content="Добавить заказ" Margin="5,5" Click="CreateNewOrderButton_Click"/>
+        <ListView x:Name="OrderList" Grid.Row="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="OrderList_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="0,7,0,0">

@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp1.Windows;
 
 namespace WpfApp1.Pages
 {
@@ -35,6 +36,35 @@ namespace WpfApp1.Pages
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new AuthPage());
+        }
+
+        private void RefreshOrders()
+        {
+            orders = Core.Context.Order.ToList();
+        }
+
+        private void OrderList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (OrderList.SelectedItem == null || !(OrderList.SelectedItem is Order selectedOrder) || _user.RoleID != 4)
+            {
+                OrderList.SelectedItem = null;
+                return;
+            }
+
+            var editOrderWindow = new OrderEditWindow(selectedOrder);
+            if(editOrderWindow.ShowDialog() == true)
+            {
+                RefreshOrders();
+            }
+        }
+
+        private void CreateNewOrderButton_Click(object sender, RoutedEventArgs e)
+        {
+            var createOrderWindow = new OrderEditWindow();
+            if(createOrderWindow.ShowDialog() == true)
+            {
+                RefreshOrders();
+            }
         }
     }
 }
