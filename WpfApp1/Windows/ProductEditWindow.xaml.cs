@@ -10,7 +10,8 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using Microsoft.Win32;
+using System.IO;
 
 namespace WpfApp1.Windows
 {
@@ -21,6 +22,8 @@ namespace WpfApp1.Windows
     {
         Product _product = null;
         bool _isNew = false;
+        string _selectedImagePath = string.Empty;
+        bool _photoRemoved = false;
         public ProductEditWindow(Product prod)
         {
             InitializeComponent();
@@ -74,7 +77,84 @@ namespace WpfApp1.Windows
         }
         private void SelectProductImageButton_Click(object sender, RoutedEventArgs e)
         {
+            var dialog = new OpenFileDialog //открываем диалоговое окно с выбором фото
+            {
+                Title = "Выберите изображение",
+                Filter = "Изображения (*.jpg, *.jpeg, *.png)|*.jpg;*.jpeg;*.png"
+            };
+            if(dialog.ShowDialog() == true)
+            {
+                _selectedImagePath = dialog.FileName;
+                _photoRemoved = false;
+                try
+                {
+                    var preview = new BitmapImage();
+                    preview.BeginInit();
+                    preview.CacheOption = BitmapCacheOption.OnLoad; //не блокирует файл на диске
+                    preview.UriSource = new Uri(_selectedImagePath);
+                    preview.EndInit();
 
+                    ProductImage.Source = preview; //подгружаем выбранную картинку в фото на странице
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка загрузки файла: {ex.Message}", "Ошибка загрузки", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        private void DeleteOldPhoto()
+        {
+            if (!String.IsNullOrWhiteSpace(_product.Photo))
+            {
+                string oldRelative = _product.Photo.TrimStart('/', '\\');
+                string oldFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, oldRelative);
+
+                if (!oldRelative.EndsWith("picture.png", StringComparison.OrdinalIgnoreCase)) //не удаляем заглушку
+                {
+                    File.Delete(oldFullPath);
+                }
+            }
+        }
+        private void SaveProductImage()
+        {
+            if (_photoRemoved)
+            {
+                DeleteOldPhoto();
+                _product.Photo = null;
+                return;
+            }
+
+            if(String.IsNullOrWhiteSpace(_selectedImagePath))
+            {
+                return;
+            }
+            string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+            Directory.CreateDirectory(imagesFolder); //если нет Images в папке программы то создаем
+
+            string newFileName = $"{Guid.NewGuid()}.png"; //новое имя файла чтобы не было конфликта с имеющимися
+            string newFullPath = Path.Combine(imagesFolder, newFileName);
+
+            var original = new BitmapImage();
+            original.BeginInit();
+            original.CacheOption = BitmapCacheOption.OnLoad;
+            original.UriSource = new Uri(_selectedImagePath);
+            original.EndInit();
+
+            double scaleX = 300.0 / original.PixelWidth;
+            double scaleY = 200.0 / original.PixelHeight;
+            double scale = Math.Min(1.0, Math.Min(scaleX, scaleY));
+
+            BitmapSource resized = new TransformedBitmap(original, new ScaleTransform(scale, scale)); //меняем размер фото
+
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(resized));
+            using (var stream = new FileStream(newFullPath, FileMode.Create)) //создание пустого файла на диске
+            {
+                encoder.Save(stream); //кладем фото в файл, созданный выше
+            }
+
+            DeleteOldPhoto();
+            _product.Photo = $"/Images/{newFileName}";
         }
 
         private void ProductSaveChangesButton_Click(object sender, RoutedEventArgs e)
@@ -83,6 +163,7 @@ namespace WpfApp1.Windows
 
             try
             {
+                SaveProductImage();
                 if (_isNew)
                 {
                     Core.Context.Product.Add(_product);
@@ -144,6 +225,13 @@ namespace WpfApp1.Windows
             {
                 e.Cancel = true;
             }
+        }
+
+        private void ProductResetPhoto_Click(object sender, RoutedEventArgs e)
+        {
+            _photoRemoved = true;
+            _selectedImagePath = null;
+            ProductImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
         }
     }
 }

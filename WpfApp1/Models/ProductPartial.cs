@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 
 namespace WpfApp1
 {
@@ -86,6 +88,34 @@ namespace WpfApp1
             get
             {
                 return Quantity == 0;
+            }
+        }
+        public BitmapImage ProductPhoto
+        {
+            get
+            {
+                if (!String.IsNullOrWhiteSpace(Photo))
+                {
+                    string cleanPath = Photo.TrimStart('/', '\\');
+                    string diskPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, cleanPath);
+                    // Сначала ищем на диске в папке рядом с .exe (свежие загруженные фото)
+                    if (File.Exists(diskPath))
+                    {
+                        BitmapImage image = new BitmapImage();
+                        image.BeginInit();
+                        image.CacheOption = BitmapCacheOption.OnLoad;
+                        image.UriSource = new Uri(diskPath);
+                        image.EndInit();
+                        return image;
+                    }
+                    // Если на диске нет — пробуем взять из встроенных ресурсов проекта
+                    try
+                    {
+                        return new BitmapImage(new Uri($"pack://application:,,,/{cleanPath.Replace("\\", "/")}"));
+                    }
+                    catch { }
+                }
+                return new BitmapImage(new Uri("pack://application:,,,/Images/picture.png")); //заглушка
             }
         }
     }
