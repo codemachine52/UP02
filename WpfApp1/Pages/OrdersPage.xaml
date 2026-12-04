@@ -11,7 +11,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"></RowDefinition>
-            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
@@ -27,7 +27,7 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <Button x:Name="CreateNewOrderButton" Grid.Row="1" HorizontalAlignment="Left" Content="Добавить заказ" Margin="5,5" Click="CreateNewOrderButton_Click"/>
+        <Button x:Name="CreateNewOrderButton" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Left" Content="Добавить заказ" Margin="5,5" Click="CreateNewOrderButton_Click"/>
         <ListView x:Name="OrderList" Grid.Row="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="OrderList_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
@@ -39,7 +39,7 @@
                             </Grid.ColumnDefinitions>
                         <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="10,5,5,5">
                             <StackPanel Margin="10,5">
-                                    <TextBlock Style="{StaticResource BasicTextStyle}">
+                                    <TextBlock Style="{StaticResource BasicTextStyle}" TextWrapping="Wrap">
                                     <Run Text="Артикул заказа: "></Run>
                                     <Run Text="{Binding OrderArticle, Mode=OneWay}"></Run>
                                 </TextBlock>
@@ -47,7 +47,7 @@
                                     <Run Text="Статус заказа: "></Run>
                                     <Run Text="{Binding OrderStatusName, Mode=OneWay}"></Run>
                                 </TextBlock>
-                                    <TextBlock Style="{StaticResource BasicTextStyle}">
+                                    <TextBlock Style="{StaticResource BasicTextStyle}" TextWrapping="Wrap">
                                     <Run Text="Адрес ПВЗ: "></Run>
                                     <Run Text="{Binding OrderPickUpPointAddress, Mode=OneWay}"></Run>
                                 </TextBlock>

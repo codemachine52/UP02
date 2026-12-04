@@ -27,10 +27,19 @@ namespace WpfApp1.Pages
         {
             InitializeComponent();
             _user = us;
+            LoadData();
+        }
+
+        private void LoadData()
+        {
             this.DataContext = _user;
             OrderList.ItemsSource = orders;
             LogoutButton.Visibility = Visibility.Visible;
             UserNameTextBlock.Visibility = Visibility.Visible;
+            if(_user.RoleID == 4)
+            {
+                CreateNewOrderButton.Visibility = Visibility.Visible;
+            }
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
@@ -41,6 +50,7 @@ namespace WpfApp1.Pages
         private void RefreshOrders()
         {
             orders = Core.Context.Order.ToList();
+            OrderList.ItemsSource = orders;
         }
 
         private void OrderList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -50,7 +60,7 @@ namespace WpfApp1.Pages
                 OrderList.SelectedItem = null;
                 return;
             }
-
+            OrderList.SelectedItem = null;
             var editOrderWindow = new OrderEditWindow(selectedOrder);
             if(editOrderWindow.ShowDialog() == true)
             {

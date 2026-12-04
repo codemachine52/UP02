@@ -21,6 +21,7 @@ namespace WpfApp1.Windows
     {
         Order _order = null;
         bool isNew = false;
+        List<OrderProduct> _parsedProducts = new List<OrderProduct>();
         public OrderEditWindow(Order ord)
         {
             InitializeComponent();
@@ -32,6 +33,7 @@ namespace WpfApp1.Windows
         {
             InitializeComponent();
             isNew = true;
+            _order = new Order();
             LoadData();
             Title = "Создание заказа";
         }
@@ -60,10 +62,12 @@ namespace WpfApp1.Windows
             {
                 OrderStatusCombo.ItemsSource = Core.Context?.Status.ToList();
                 OrderPUPCombo.ItemsSource = Core.Context?.OrderPickUpPoint.ToList();
+                OrderUserCombo.ItemsSource = Core.Context.User.ToList();
                 if (isNew == false)
                 {
                     OrderStatusCombo.SelectedValue = _order.StatusID;
                     OrderPUPCombo.SelectedValue = _order.OrderPickupPointID;
+                    OrderUserCombo.SelectedValue = _order.ClientID;
                 }
             }
             catch (Exception ex)
@@ -79,14 +83,141 @@ namespace WpfApp1.Windows
             {
                 return;
             }
+            OrderIDBlock.Visibility = Visibility.Visible;
+            this.DataContext = _order;
+            DeleteOrderButton.Visibility = Visibility.Visible;
             OrderArticleBox.Text = _order.OrderArticle;
             OrderDateBox.Text = _order.OrderDate.ToShortDateString();
-            if(_order.DeliveryDate != null) OrderDeliveryDateBox.Text = _order.DeliveryDate.ToString();
+            if(_order.DeliveryDate != null) OrderDeliveryDateBox.Text = _order.DeliveryDate.Value.ToShortDateString();
+            OrderCodeBox.Text = _order.PickUpCode;
+        }
+
+        private bool CheckAndSaveData()
+        {
+            if (String.IsNullOrWhiteSpace(OrderDateBox.Text) || String.IsNullOrWhiteSpace(OrderArticleBox.Text) || String.IsNullOrWhiteSpace(OrderCodeBox.Text)
+                || OrderPUPCombo.SelectedItem == null || OrderStatusCombo.SelectedItem == null || OrderUserCombo.SelectedItem == null)
+            {
+                MessageBox.Show("Введите корректные значения и убедитесь, что строки не пустые (кроме даты доставки)", "Ошибка валидации данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                if (_order.StatusID == 2 && String.IsNullOrWhiteSpace(OrderDeliveryDateBox.Text))
+                {
+                    return false;
+                }
+                return false;
+            }
+            if(!DateTime.TryParse(OrderDateBox.Text, out DateTime orderDate))
+            {
+                MessageBox.Show("Ошибка преобразования даты", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+            _order.OrderDate = orderDate;
+            if (!String.IsNullOrWhiteSpace(OrderDeliveryDateBox.Text))
+            {
+                if (!DateTime.TryParse(OrderDeliveryDateBox.Text, out DateTime orderDeliveryDate))
+                {
+                    MessageBox.Show("Ошибка преобразования даты", "Ошибка преобразования данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
+                }
+                _order.DeliveryDate = orderDeliveryDate;
+            }
+            else
+            {
+                _order.DeliveryDate = null;
+            }
+                string[] parts = OrderArticleBox.Text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).ToArray();
+            if (parts.Length == 0 || parts.Length % 2 != 0) //пар должно быть четное кол-во: Артикул, количество...
+            {
+                MessageBox.Show("Ошибка! Пар должно быть четное количество! Формат ввода: артикул товара, количество. Исправьте поле артикул заказа, пример: (A112T34, 4)",
+                    "Ошибка валидации артикула", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
+            }
+            var tempProducts = new List<OrderProduct>();
+            for(int i = 0; i < parts.Length; i += 2)
+            {
+                string article = parts[i];
+                var product = Core.Context.Product.FirstOrDefault(p => p.Article.Equals(article));
+                if(product == null)
+                {
+                    MessageBox.Show($"Товар с артикулом: {article} не найден в базе данных", "Ошибка поиска товара", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
+                }
+                if (!int.TryParse(parts[i+1], out int count) || count <= 0)
+                {
+                    MessageBox.Show("Ошибка преобразования количества! Проверьте введенные значения.", "Ошибка преобразования количества товара", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
+                }
+                tempProducts.Add(new OrderProduct
+                {
+                    ProductID = product.ID,
+                    Product = product,
+                    ProductCount = count
+                });
+            }
+            _order.StatusID = (int)OrderStatusCombo.SelectedValue;
+            _order.OrderPickupPointID = (int)OrderPUPCombo.SelectedValue;
+            _parsedProducts = tempProducts;
+            _order.PickUpCode = OrderCodeBox.Text.Trim();
+            _order.ClientID = (int)OrderUserCombo.SelectedValue;
+            return true;
         }
 
         private void OrderSaveChangesButton_Click(object sender, RoutedEventArgs e)
         {
+            if(!CheckAndSaveData()) return;
 
+            try
+            {
+                if (isNew)
+                {
+                    Core.Context.Order.Add(_order);
+                }
+                else
+                {
+                    var oldItems = Core.Context.OrderProduct.Where(o => o.OrderID == _order.ID).ToList();
+                    foreach (var item in oldItems)
+                    {
+                        Core.Context.OrderProduct.Remove(item);
+                    }
+                }
+                foreach (var newItem in _parsedProducts)
+                {
+                    _order.OrderProduct.Add(newItem);
+                }
+                Core.Context.SaveChanges();
+                MessageBox.Show("Успешное сохранение данных!", "Успешное сохранение данных", MessageBoxButton.OK, MessageBoxImage.Information);
+                DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Произошла ошибка: {ex.Message}", "Ошибка сохранения данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (isNew)
+                {
+                    Core.Context.Order.Remove(_order);
+                }
+            }
+        }
+
+        private void DeleteOrderButton_Click(object sender, RoutedEventArgs e)
+        {
+            var ans = MessageBox.Show($"Вы действительно хотите удалить заказ с ID {_order.ID}?", "Запрос подтверждения удаления заказа", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (ans != MessageBoxResult.Yes)
+            {
+                return;
+            }
+            var ordInOrderProduct = Core.Context.OrderProduct.Where(op => op.OrderID == _order.ID).ToList();
+            foreach(var item in ordInOrderProduct)
+            {
+                Core.Context.OrderProduct.Remove(item);
+            }
+            Core.Context.SaveChanges();
+
+            var order = Core.Context.Order.Where(o => o.ID == _order.ID).ToList();
+            foreach (var item in order)
+            {
+                Core.Context.Order.Remove(item);
+            }
+            Core.Context.SaveChanges();
+            DialogResult = true;
         }
     }
 }
