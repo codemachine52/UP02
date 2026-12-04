@@ -233,5 +233,31 @@ namespace WpfApp1.Windows
             _selectedImagePath = null;
             ProductImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
         }
+
+        private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            if(Core.Context.OrderProduct.Any(op => op.ProductID == _product.ID))
+            {
+                MessageBox.Show("Нельзя удалить товар, который находится в заказе(ах).", "Запрет удаления товара", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var confirm = MessageBox.Show("Вы уверены, что хотите удалить товар?", "Запрос подтверждения", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm != MessageBoxResult.Yes)
+            {
+                return;
+            }
+            try
+            {
+                Core.Context.Product.Remove(_product);
+                Core.Context.SaveChanges();
+                DeleteOldPhoto();
+                MessageBox.Show("Товар успешно удален.", "Успешное удаление", MessageBoxButton.OK, MessageBoxImage.Information);
+                DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Произошла ошибка при удалении товара: {ex.Message}", "Ошибка при удалении", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
     }
 }
