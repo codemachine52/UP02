@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b1b8c7cd048e42d4a0e292524106bb6e" Name="Diagram1">
+        <EntityTypeShape EntityType="GuydaShoesModel.CategoryType" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.Manufacturer" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.Order" Width="1.5" PointX="3" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.OrderStatus" Width="1.5" PointX="0.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.PickupPoint" Width="1.5" PointX="0.75" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.Product" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.ProductSize" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.Role" Width="1.5" PointX="1.5" PointY="23" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.Size" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.SizeRange" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.Supplier" Width="1.5" PointX="0.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="GuydaShoesModel.User" Width="1.5" PointX="0.75" PointY="19.375" IsExpanded="true" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Product_CategoryType" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Product_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Order_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Order_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Order_User" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_OrderProduct_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_OrderProduct_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Product_SizeRange" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_Product_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_ProductSize_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_ProductSize_Size" ManuallyRouted="false" />
+        <AssociationConnector Association="GuydaShoesModel.FK_User_Role" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
