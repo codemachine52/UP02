@@ -5,8 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="ООО Игрушки" Height="600" Width="900" MinHeight="620" MinWidth="820" Icon="/Images/icon.png" WindowStartupLocation="CenterScreen">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Frame Grid.Row="0" x:Name="MainFrame" NavigationUIVisibility="Hidden" ContentRendered="MainFrame_ContentRendered" Source="Pages/AuthPage.xaml"/>
+        <Button Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="15" x:Name="MainBackButton" Content="Назад" Visibility="Collapsed" Click="MainBackButton_Click"/>
     </Grid>
 </Window>
