@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp1.Windows;
 
 namespace WpfApp1.Pages
 {
@@ -43,6 +44,7 @@ namespace WpfApp1.Pages
                 LogoutButton.Visibility = Visibility.Visible;
                 if(_user.RoleID == 1 || _user.RoleID == 2)
                 {
+                    OrdersButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
                     try
                     {
@@ -122,6 +124,42 @@ namespace WpfApp1.Pages
         private void FindProductBlock_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateProducts();
+        }
+
+        private void OrdersButton_Click(object sender, RoutedEventArgs e)
+        {
+            if(_user.RoleID == 1 || _user.RoleID == 2)
+            {
+                NavigationService.Navigate(new OrdersPage(_user));
+            }
+        }
+
+        private void RefreshProducts()
+        {
+            products = Core.Context.Product.ToList();
+            UpdateProducts();
+        }
+
+        private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_user == null || _user.RoleID != 1)
+            {
+                ProductsList.SelectedItem = null;
+                return;
+            }
+
+
+            if (ProductsList.SelectedItem == null || !(ProductsList.SelectedItem is Product selectedProduct))
+            {
+                return;
+            }
+
+            ProductsList.SelectedItem = null;
+            var editWindow = new ProductEditWindow(selectedProduct);
+            if(editWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
         }
     }
 }

@@ -29,6 +29,7 @@ namespace WpfApp1.Pages
         private void GuestAuthButton_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new CatalogPage());
+            MessageBox.Show("Добро пожаловать! Вы вошли под ролью Гость", "Успешный вход под ролью гость", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private bool Auth(string login, string password)
@@ -59,6 +60,7 @@ namespace WpfApp1.Pages
             if(Auth(LoginEnterBox.Text, PasswordEnterBox.Password))
             {
                 NavigationService.Navigate(new CatalogPage(_user));
+                MessageBox.Show("Добро пожаловать!", "Успешный вход", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
     }

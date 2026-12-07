@@ -46,7 +46,21 @@ namespace WpfApp1
         {
             if (MainFrame.CanGoBack)
             {
+                var answer = MessageBox.Show("Вы уверены, что хотите вернуться назад?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (answer != MessageBoxResult.Yes)
+                {
+                    return;
+                }
                 MainFrame.GoBack();
+            }
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+           var answer = MessageBox.Show("Вы уверены, что хотите закрыть приложение?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (answer != MessageBoxResult.Yes)
+            {
+                e.Cancel = true;
             }
         }
     }
