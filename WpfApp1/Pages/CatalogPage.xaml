@@ -11,6 +11,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
@@ -27,13 +28,27 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="0,0,10,0" Orientation="Horizontal">
-                    <TextBlock Text="{Binding FullName}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBlock x:Name="UserNameBox" Text="{Binding FullName}" VerticalAlignment="Center" Margin="0,0,5,0"/>
                     <Button x:Name="LogoutButton" Content="Выйти" VerticalAlignment="Center" Margin="5,0,0,0" Click="LogoutButton_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <ListView HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ProductsList" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+        <Border x:Name="ToolsBorder" Grid.Row="1" Visibility="Collapsed" Margin="5">
+            <WrapPanel>
+                <TextBox x:Name="FindProductBlock" MinWidth="250" Margin="5,0,0,0" TextChanged="FindProductBlock_TextChanged"/>
+                <ComboBox Margin="5,0,0,0" x:Name="SupplierFilterCombo" DisplayMemberPath="Name" SelectedValuePath="ID" SelectionChanged="SupplierFilterCombo_SelectionChanged"/>
+                <ComboBox x:Name="SortCombo" Margin="5,0,0,0" SelectionChanged="SortCombo_SelectionChanged">
+                    <ComboBoxItem Content="Без сортировки"></ComboBoxItem>
+                    <ComboBoxItem Content="Сортировка по цене (по возрастанию)"></ComboBoxItem>
+                    <ComboBoxItem Content="Сортировка по цене (по убыванию)"></ComboBoxItem>
+                    <ComboBoxItem Content="Сортировка по количеству (по возрастанию)"></ComboBoxItem>
+                    <ComboBoxItem Content="Сортировка по количеству (по убыванию)"></ComboBoxItem>
+                </ComboBox>
+            </WrapPanel>
+        </Border>
+
+        <ListView HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ProductsList" Grid.Row="2" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="0,5" Style="{StaticResource BorderStyles}">

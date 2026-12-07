@@ -26,6 +26,7 @@ namespace WpfApp1.Pages
         {
             InitializeComponent();
             LoadData();
+            UserNameBox.Text = "Гость";
         }
         public CatalogPage(User us)
         {
@@ -40,12 +41,87 @@ namespace WpfApp1.Pages
             {
                 this.DataContext = _user;
                 LogoutButton.Visibility = Visibility.Visible;
+                if(_user.RoleID == 1 || _user.RoleID == 2)
+                {
+                    ToolsBorder.Visibility = Visibility.Visible;
+                    try
+                    {
+                        var SuppList = Core.Context.Supplier.ToList();
+                        SuppList.Insert(0, new Supplier
+                        {
+                            ID = 0,
+                            Name = "Все поставщики"
+                        });
+                        SupplierFilterCombo.ItemsSource = SuppList;
+                        SupplierFilterCombo.SelectedValue = 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Произошла ошибка: {ex.Message}", "Непредвиденная ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
             }
+        }
+
+        private void UpdateProducts()
+        {
+            if (products == null || FindProductBlock == null || SortCombo == null || SupplierFilterCombo == null)
+                return;
+            var newProd = products.AsEnumerable();
+            var findStr = FindProductBlock.Text.Trim().ToLower();
+
+            if (!String.IsNullOrWhiteSpace(findStr))
+            {
+                newProd = newProd.Where(p =>
+                (p.Name ?? "").ToLower().Contains(findStr) || (p.CategoryName ?? "").ToLower().Contains(findStr) ||
+               (p.Article ?? "").ToLower().Contains(findStr) || (p.Description ?? "").ToLower().Contains(findStr) ||
+               (p.ManufacturerName ?? "").ToLower().Contains(findStr) || (p.SupplierName ?? "").ToLower().Contains(findStr) ||
+                (p.UnitOfMeasurement ?? "").ToLower().Contains(findStr)
+                );
+            }
+
+            if (SupplierFilterCombo.SelectedItem is Supplier selectedSupplier && selectedSupplier.ID != 0) //id != 0 т.к. 0 ID в списке сделали все поставщики выше в коде.
+            {
+                newProd = newProd.Where(p => p.SupplierID == selectedSupplier.ID);
+            }
+
+            switch (SortCombo.SelectedIndex) //сортировка после фильтра лучше для скорости
+            {
+                case 1:
+                    newProd = newProd.OrderBy(p => p.Price);
+                    break;
+                case 2:
+                    newProd = newProd.OrderByDescending(p => p.Price);
+                    break;
+                case 3:
+                    newProd = newProd.OrderBy(p => p.Quantity);
+                    break;
+                case 4:
+                    newProd = newProd.OrderByDescending(p => p.Quantity);
+                    break;
+            }
+
+            ProductsList.ItemsSource = newProd.ToList();
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new AuthPage());
+        }
+
+        private void SupplierFilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateProducts();
+        }
+
+        private void SortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateProducts();
+        }
+
+        private void FindProductBlock_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateProducts();
         }
     }
 }
