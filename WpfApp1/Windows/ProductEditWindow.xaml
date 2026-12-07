@@ -17,7 +17,7 @@
             <RowDefinition Height="35"></RowDefinition>
         </Grid.RowDefinitions>
         <StackPanel Grid.Column="0" Grid.Row="0" Margin="10">
-            <Image x:Name="ProdImage" Source="{Binding Image, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"></Image>
+            <Image x:Name="ProdImage" Source="{Binding ProductImage}"></Image>
             <Button x:Name="ChangeProductPhotoButton" Margin="15" Content="Выбрать фото" HorizontalAlignment="Center" Click="ChangeProductPhotoButton_Click"/>
             <Button x:Name="ResetProductPhotoButton" Margin="15" Content="Сброс фото" HorizontalAlignment="Center" Click="ResetProductPhotoButton_Click"/>
         </StackPanel>

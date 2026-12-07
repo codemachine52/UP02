@@ -36,16 +36,18 @@
         </Border>
 
         <Border x:Name="ToolsBorder" Grid.Row="1" Visibility="Collapsed" Margin="5">
-            <WrapPanel>
-                <TextBox x:Name="FindProductBlock" MinWidth="250" Margin="5,0,0,0" TextChanged="FindProductBlock_TextChanged"/>
-                <ComboBox Margin="5,0,0,0" x:Name="SupplierFilterCombo" DisplayMemberPath="Name" SelectedValuePath="ID" SelectionChanged="SupplierFilterCombo_SelectionChanged"/>
-                <ComboBox x:Name="SortCombo" Margin="5,0,0,0" SelectionChanged="SortCombo_SelectionChanged">
+            <WrapPanel Orientation="Horizontal">
+                <TextBlock Text="Поиск: " VerticalAlignment="Center"/>
+                <TextBox x:Name="FindProductBlock" MinWidth="250" Margin="5" TextChanged="FindProductBlock_TextChanged"/>
+                <ComboBox Padding="5" Margin="5" x:Name="SupplierFilterCombo" DisplayMemberPath="Name" SelectedValuePath="ID" SelectionChanged="SupplierFilterCombo_SelectionChanged"/>
+                <ComboBox Padding="5" x:Name="SortCombo" Margin="5" SelectionChanged="SortCombo_SelectionChanged">
                     <ComboBoxItem Content="Без сортировки"></ComboBoxItem>
                     <ComboBoxItem Content="Сортировка по цене (по возрастанию)"></ComboBoxItem>
                     <ComboBoxItem Content="Сортировка по цене (по убыванию)"></ComboBoxItem>
                     <ComboBoxItem Content="Сортировка по количеству (по возрастанию)"></ComboBoxItem>
                     <ComboBoxItem Content="Сортировка по количеству (по убыванию)"></ComboBoxItem>
                 </ComboBox>
+                <Button x:Name="AddProductButton" Content="Добавить товар" Margin="5" Visibility="Collapsed" Click="AddProductButton_Click"/>
             </WrapPanel>
         </Border>
 
@@ -60,7 +62,7 @@
                                 <ColumnDefinition Width="150"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                             <Border Grid.Column="0" Margin="5">
-                                <Image Source="{Binding Image, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"></Image>
+                                <Image Source="{Binding ProductImage}"></Image>
                             </Border>
                             <Border Grid.Column="1" Margin="5,10,5,0">
                                 <StackPanel>

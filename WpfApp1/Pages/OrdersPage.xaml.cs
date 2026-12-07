@@ -25,6 +25,7 @@ namespace WpfApp1.Pages
         {
             InitializeComponent();
             _user = us;
+            Title = "Заказы";
         }
     }
 }

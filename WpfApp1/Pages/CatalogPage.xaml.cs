@@ -28,12 +28,14 @@ namespace WpfApp1.Pages
             InitializeComponent();
             LoadData();
             UserNameBox.Text = "Гость";
+            Title = "Каталог";
         }
         public CatalogPage(User us)
         {
             InitializeComponent();
             _user = us;
             LoadData();
+            Title = "Каталог";
         }
         private void LoadData()
         {
@@ -46,6 +48,10 @@ namespace WpfApp1.Pages
                 {
                     OrdersButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
+                    if(_user.RoleID == 1)
+                    {
+                        AddProductButton.Visibility = Visibility.Visible;
+                    }
                     try
                     {
                         var SuppList = Core.Context.Supplier.ToList();
@@ -56,6 +62,7 @@ namespace WpfApp1.Pages
                         });
                         SupplierFilterCombo.ItemsSource = SuppList;
                         SupplierFilterCombo.SelectedValue = 0;
+                        SortCombo.SelectedIndex = 0;
                     }
                     catch (Exception ex)
                     {
@@ -68,7 +75,10 @@ namespace WpfApp1.Pages
         private void UpdateProducts()
         {
             if (products == null || FindProductBlock == null || SortCombo == null || SupplierFilterCombo == null)
+            {
                 return;
+            }
+
             var newProd = products.AsEnumerable();
             var findStr = FindProductBlock.Text.Trim().ToLower();
 
@@ -157,6 +167,15 @@ namespace WpfApp1.Pages
             ProductsList.SelectedItem = null;
             var editWindow = new ProductEditWindow(selectedProduct);
             if(editWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
+        }
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            var addProdWindow = new ProductEditWindow();
+            if(addProdWindow.ShowDialog() == true)
             {
                 RefreshProducts();
             }

@@ -40,6 +40,10 @@ namespace WpfApp1
             {
                 MainBackButton.Visibility = Visibility.Visible;
             }
+            if(MainFrame.Content is Page currentPage)
+            {
+                this.Title = currentPage.Title;
+            }
         }
 
         private void MainBackButton_Click(object sender, RoutedEventArgs e)

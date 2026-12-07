@@ -24,6 +24,7 @@ namespace WpfApp1.Pages
         public AuthPage()
         {
             InitializeComponent();
+            Title = "Авторизация";
         }
 
         private void GuestAuthButton_Click(object sender, RoutedEventArgs e)

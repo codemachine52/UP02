@@ -34,6 +34,7 @@ namespace WpfApp1.Windows
             InitializeComponent();
             _product = selectedProd;
             LoadData();
+            Title = "Редактирование товара";
         }
 
         public ProductEditWindow()
@@ -41,6 +42,7 @@ namespace WpfApp1.Windows
             InitializeComponent();
             isNew = true;
             LoadData();
+            Title = "Добавление нового товара";
         }
 
         private void LoadData()
@@ -73,6 +75,10 @@ namespace WpfApp1.Windows
                     MessageBox.Show($"Произошла ошибка: {ex.Message}", "Ошибка загрузки данных", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
+            }
+            else
+            {
+                ProdImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
             }
         }
 
@@ -120,7 +126,7 @@ namespace WpfApp1.Windows
             var dialogWindow = new OpenFileDialog
             {
                 Title = "Выбор изображения для товара",
-                Filter = "Изображения *.jpg, *.jpeg, *.png|*.jpg, *.jpeg, *.png"
+                Filter = "Изображения (*.jpg, *.jpeg, *.png)|*.jpg;*.jpeg;*.png"
             };
 
             if(dialogWindow.ShowDialog() == true)
@@ -191,7 +197,7 @@ namespace WpfApp1.Windows
 
         private void ResetProductPhotoButton_Click(object sender, RoutedEventArgs e)
         {
-            _product.Image = null;
+            _selectedImagePath = null;
             ProdImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
         }
 

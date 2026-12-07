@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 
 namespace WpfApp1
 {
@@ -55,6 +57,35 @@ namespace WpfApp1
             get
             {
                 return Price - (Price * (decimal)(Discount / 100.0));
+            }
+        }
+
+        public BitmapImage ProductImage
+        {
+            get
+            {
+                if (!String.IsNullOrWhiteSpace(Image))
+                {
+                    string cleanPath = Image.TrimStart('/', '\\');
+                    string imagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, cleanPath);
+
+                    if (File.Exists(imagePath))
+                    {
+                        BitmapImage image = new BitmapImage();
+                        image.BeginInit();
+                        image.CacheOption = BitmapCacheOption.OnLoad;
+                        image.UriSource = new Uri(imagePath);
+                        image.EndInit();
+
+                        return image;
+                    }
+                    try
+                    {
+                        return new BitmapImage(new Uri($"pack://application:,,,/Images/{cleanPath.Replace('\\', '/')}"));
+                    }
+                    catch { }
+                }
+                return new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
             }
         }
     }
