@@ -22,4 +22,37 @@
         <Setter Property="Padding" Value="5"></Setter>
     </Style>
 
+    <Style x:Key="OldPrice" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Arial"></Setter>
+        <Setter Property="FontSize" Value="14"></Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                <Setter Property="Foreground" Value="Red"></Setter>
+                <Setter Property="TextDecorations" Value="Strikethrough"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="NewPrice" TargetType="TextBlock">
+        <Setter Property="Visibility" Value="Collapsed"></Setter>
+        <Setter Property="FontFamily" Value="Arial"></Setter>
+        <Setter Property="FontSize" Value="14"></Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                <Setter Property="Foreground" Value="Black"></Setter>
+                <Setter Property="Visibility" Value="Visible"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="BorderStyles" TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                <Setter Property="Background" Value="LightSkyBlue"></Setter>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
+                <Setter Property="Background" Value="{StaticResource DiscountColorBrush}"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
 </ResourceDictionary>

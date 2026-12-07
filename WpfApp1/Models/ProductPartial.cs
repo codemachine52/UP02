@@ -29,5 +29,33 @@ namespace WpfApp1
                 return Supplier?.Name;
             }
         }
+        public bool HasDiscount
+        {
+            get
+            {
+                return Discount > 0;
+            }
+        }
+        public bool HasBigDiscount
+        {
+            get
+            {
+                return Discount > 17;
+            }
+        }
+        public bool IsOutOfStock
+        {
+            get
+            {
+                return Quantity == 0;
+            }
+        }
+        public decimal TotalPrice
+        {
+            get
+            {
+                return Price - (Price * (decimal)(Discount / 100.0));
+            }
+        }
     }
 }
