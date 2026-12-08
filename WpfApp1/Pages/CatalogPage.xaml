@@ -24,7 +24,7 @@
                 
                 <StackPanel HorizontalAlignment="Left" Grid.Column="0" Orientation="Horizontal" Margin="10,0">
                     <Image Source="/Images/icon.png"/>
-                    <TextBlock Text="Наши игрушки" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0"/>
+                    <TextBlock Text="ООО Стройматериалы" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="0,0,10,0" Orientation="Horizontal">
@@ -38,14 +38,16 @@
         <Border x:Name="ToolsBorder" Grid.Row="1" Visibility="Collapsed" Margin="5">
             <WrapPanel Orientation="Horizontal">
                 <TextBlock Text="Поиск: " VerticalAlignment="Center"/>
-                <TextBox x:Name="FindProductBlock" MinWidth="250" Margin="5" TextChanged="FindProductBlock_TextChanged"/>
-                <ComboBox Padding="5" Margin="5" x:Name="SupplierFilterCombo" DisplayMemberPath="Name" SelectedValuePath="ID" SelectionChanged="SupplierFilterCombo_SelectionChanged"/>
+                <TextBox x:Name="FindProductBlock" MinWidth="220" Margin="5" TextChanged="FindProductBlock_TextChanged"/>
+                <ComboBox Padding="5" Margin="5" x:Name="ManufacturerFilterCombo" DisplayMemberPath="Name" SelectedValuePath="ID" SelectionChanged="ManufacturerFilterCombo_SelectionChanged"/>
                 <ComboBox Padding="5" x:Name="SortCombo" Margin="5" SelectionChanged="SortCombo_SelectionChanged">
-                    <ComboBoxItem Content="Без сортировки"></ComboBoxItem>
-                    <ComboBoxItem Content="Сортировка по цене (по возрастанию)"></ComboBoxItem>
-                    <ComboBoxItem Content="Сортировка по цене (по убыванию)"></ComboBoxItem>
-                    <ComboBoxItem Content="Сортировка по количеству (по возрастанию)"></ComboBoxItem>
-                    <ComboBoxItem Content="Сортировка по количеству (по убыванию)"></ComboBoxItem>
+                    <ComboBoxItem Content="Без сортировки"/>
+                    <ComboBoxItem Content="По цене (по возрастанию)"/>
+                    <ComboBoxItem Content="По цене (по убыванию)"/>
+                    <ComboBoxItem Content="По количеству (по возрастанию)"/>
+                    <ComboBoxItem Content="По количеству (по убыванию)"/>
+                    <ComboBoxItem Content="По скидке (по возрастанию)"/>
+                    <ComboBoxItem Content="По скидке (по убыванию)"/>
                 </ComboBox>
                 <Button x:Name="AddProductButton" Content="Добавить товар" Margin="5" Visibility="Collapsed" Click="AddProductButton_Click"/>
             </WrapPanel>
@@ -86,7 +88,7 @@
                                     <WrapPanel>
                                         <TextBlock Text="Цена: "></TextBlock>
                                         <TextBlock Text="{Binding Price}" Style="{StaticResource OldPrice}"></TextBlock>
-                                        <TextBlock Text="{Binding TotalPrice, StringFormat='#.##'}" Style="{StaticResource NewPrice}" Margin="3,0,0,0"></TextBlock>
+                                        <TextBlock Text="{Binding TotalPrice, StringFormat='0.00'}" Style="{StaticResource NewPrice}" Margin="3,0,0,0"></TextBlock>
                                     </WrapPanel>
                                     <TextBlock TextWrapping="Wrap">
                                         <Run Text="Единица измерения: "></Run>

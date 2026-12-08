@@ -38,6 +38,7 @@ namespace WpfApp1.Windows
             LoadData();
             Title = "Редактирование товара";
             DeleteProductButton.Visibility = Visibility.Visible;
+            ProductIDText.Visibility = Visibility.Visible;
         }
 
         public ProductEditWindow()

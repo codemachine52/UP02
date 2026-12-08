@@ -42,7 +42,7 @@ namespace WpfApp1
         {
             get
             {
-                return Discount > 17;
+                return Discount > 12;
             }
         }
         public bool IsOutOfStock

@@ -13,10 +13,10 @@ namespace WpfApp1
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class Guyda_ToysEntities : DbContext
+    public partial class Guyda_StroyMaterialsEntities : DbContext
     {
-        public Guyda_ToysEntities()
-            : base("name=Guyda_ToysEntities")
+        public Guyda_StroyMaterialsEntities()
+            : base("name=Guyda_StroyMaterialsEntities")
         {
         }
     

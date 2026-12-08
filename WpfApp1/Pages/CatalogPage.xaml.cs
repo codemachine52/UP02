@@ -23,50 +23,53 @@ namespace WpfApp1.Pages
     {
         User _user = null;
         List<Product> products = Core.Context.Product.ToList();
+
         public CatalogPage()
         {
             InitializeComponent();
             LoadData();
             UserNameBox.Text = "Гость";
-            Title = "Каталог";
+            Title = "Каталог товаров — ООО «СтройМатериалы»";
         }
+
         public CatalogPage(User us)
         {
             InitializeComponent();
             _user = us;
             LoadData();
-            Title = "Каталог";
+            Title = "Каталог товаров — ООО «СтройМатериалы»";
         }
+
         private void LoadData()
         {
             ProductsList.ItemsSource = products;
-            if(_user != null)
+            if (_user != null)
             {
                 this.DataContext = _user;
                 LogoutButton.Visibility = Visibility.Visible;
-                if(_user.RoleID == 1 || _user.RoleID == 2)
+                if (_user.RoleID == 1 || _user.RoleID == 2)
                 {
                     OrdersButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
-                    if(_user.RoleID == 1)
+                    if (_user.RoleID == 1)
                     {
                         AddProductButton.Visibility = Visibility.Visible;
                     }
                     try
                     {
-                        var SuppList = Core.Context.Supplier.ToList();
-                        SuppList.Insert(0, new Supplier
+                        var manufList = Core.Context.Manufacturer.ToList();
+                        manufList.Insert(0, new Manufacturer
                         {
                             ID = 0,
-                            Name = "Все поставщики"
+                            Name = "Все производители"
                         });
-                        SupplierFilterCombo.ItemsSource = SuppList;
-                        SupplierFilterCombo.SelectedValue = 0;
+                        ManufacturerFilterCombo.ItemsSource = manufList;
+                        ManufacturerFilterCombo.SelectedIndex = 0;
                         SortCombo.SelectedIndex = 0;
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Произошла ошибка: {ex.Message}", "Непредвиденная ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show($"Произошла ошибка загрузки справочников: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -74,7 +77,7 @@ namespace WpfApp1.Pages
 
         private void UpdateProducts()
         {
-            if (products == null || FindProductBlock == null || SortCombo == null || SupplierFilterCombo == null)
+            if (products == null || FindProductBlock == null || SortCombo == null || ManufacturerFilterCombo == null)
             {
                 return;
             }
@@ -82,22 +85,25 @@ namespace WpfApp1.Pages
             var newProd = products.AsEnumerable();
             var findStr = FindProductBlock.Text.Trim().ToLower();
 
-            if (!String.IsNullOrWhiteSpace(findStr))
+            if (!string.IsNullOrWhiteSpace(findStr))
             {
                 newProd = newProd.Where(p =>
-                (p.Name ?? "").ToLower().Contains(findStr) || (p.CategoryName ?? "").ToLower().Contains(findStr) ||
-               (p.Article ?? "").ToLower().Contains(findStr) || (p.Description ?? "").ToLower().Contains(findStr) ||
-               (p.ManufacturerName ?? "").ToLower().Contains(findStr) || (p.SupplierName ?? "").ToLower().Contains(findStr) ||
-                (p.UnitOfMeasurement ?? "").ToLower().Contains(findStr)
-                );
+                    (p.Name ?? "").ToLower().Contains(findStr) ||
+                    (p.CategoryName ?? "").ToLower().Contains(findStr) ||
+                    (p.Article ?? "").ToLower().Contains(findStr) ||
+                    (p.Description ?? "").ToLower().Contains(findStr) ||
+                    (p.ManufacturerName ?? "").ToLower().Contains(findStr) ||
+                    (p.SupplierName ?? "").ToLower().Contains(findStr) ||
+                    (p.UnitOfMeasurement ?? "").ToLower().Contains(findStr));
             }
 
-            if (SupplierFilterCombo.SelectedItem is Supplier selectedSupplier && selectedSupplier.ID != 0) //id != 0 т.к. 0 ID в списке сделали все поставщики выше в коде.
+            // ID == 0 — пункт "Все производители", при нём фильтр не применяется
+            if (ManufacturerFilterCombo.SelectedItem is Manufacturer selectedManufacturer && selectedManufacturer.ID != 0)
             {
-                newProd = newProd.Where(p => p.SupplierID == selectedSupplier.ID);
+                newProd = newProd.Where(p => p.ManufacturerID == selectedManufacturer.ID);
             }
 
-            switch (SortCombo.SelectedIndex) //сортировка после фильтра лучше для скорости
+            switch (SortCombo.SelectedIndex)
             {
                 case 1:
                     newProd = newProd.OrderBy(p => p.Price);
@@ -111,6 +117,12 @@ namespace WpfApp1.Pages
                 case 4:
                     newProd = newProd.OrderByDescending(p => p.Quantity);
                     break;
+                case 5:
+                    newProd = newProd.OrderBy(p => p.Discount);
+                    break;
+                case 6:
+                    newProd = newProd.OrderByDescending(p => p.Discount);
+                    break;
             }
 
             ProductsList.ItemsSource = newProd.ToList();
@@ -121,7 +133,7 @@ namespace WpfApp1.Pages
             NavigationService.Navigate(new AuthPage());
         }
 
-        private void SupplierFilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ManufacturerFilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateProducts();
         }
@@ -138,7 +150,7 @@ namespace WpfApp1.Pages
 
         private void OrdersButton_Click(object sender, RoutedEventArgs e)
         {
-            if(_user.RoleID == 1 || _user.RoleID == 2)
+            if (_user != null && (_user.RoleID == 1 || _user.RoleID == 2))
             {
                 NavigationService.Navigate(new OrdersPage(_user));
             }
@@ -158,15 +170,15 @@ namespace WpfApp1.Pages
                 return;
             }
 
-
-            if (ProductsList.SelectedItem == null || !(ProductsList.SelectedItem is Product selectedProduct))
+            if (!(ProductsList.SelectedItem is Product selectedProduct))
             {
                 return;
             }
 
             ProductsList.SelectedItem = null;
+            // ShowDialog блокирует главное окно — невозможно открыть два окна редактирования одновременно
             var editWindow = new ProductEditWindow(selectedProduct);
-            if(editWindow.ShowDialog() == true)
+            if (editWindow.ShowDialog() == true)
             {
                 RefreshProducts();
             }
@@ -175,7 +187,7 @@ namespace WpfApp1.Pages
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
         {
             var addProdWindow = new ProductEditWindow();
-            if(addProdWindow.ShowDialog() == true)
+            if (addProdWindow.ShowDialog() == true)
             {
                 RefreshProducts();
             }

@@ -57,6 +57,7 @@ namespace WpfApp1.Pages
             if(_user.RoleID != 1)
             {
                 OrdersList.SelectedItem = null;
+                return;
             }
 
             if(!(OrdersList.SelectedItem is Order selectedOrder))

@@ -8,6 +8,6 @@ namespace WpfApp1
 {
     internal class Core
     {
-        public static Guyda_ToysEntities Context = new Guyda_ToysEntities();
+        public static Guyda_StroyMaterialsEntities Context = new Guyda_StroyMaterialsEntities();
     }
 }

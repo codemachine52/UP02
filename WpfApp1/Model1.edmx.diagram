@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2cd70d9ef6f74597b3812aefc0182f0e" Name="Diagram1">
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.Manufacturer" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.Order" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.PickUpPoint" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.ProductCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.StatusOrder" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.User" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="Guyda_StroyMaterialsModel.UserRole" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_Product_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_Order_PickUpPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_Order_StatusOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_Order_User" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_OrderProduct_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_OrderProduct_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_Product_ProductCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_Product_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="Guyda_StroyMaterialsModel.FK_User_UserRole" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Title="ООО Игрушки" Height="600" Width="900" MinHeight="620" MinWidth="820" Icon="/Images/icon.png" WindowStartupLocation="CenterScreen" Closing="Window_Closing">
+        Title="ООО Стройматериалы" Height="600" Width="900" MinHeight="620" MinWidth="820" Icon="/Images/icon.png" WindowStartupLocation="CenterScreen" Closing="Window_Closing">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition></RowDefinition>
