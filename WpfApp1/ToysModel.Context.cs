@@ -33,7 +33,6 @@ namespace WpfApp1
         public DbSet<ProductCategory> ProductCategory { get; set; }
         public DbSet<StatusOrder> StatusOrder { get; set; }
         public DbSet<Supplier> Supplier { get; set; }
-        public DbSet<sysdiagrams> sysdiagrams { get; set; }
         public DbSet<User> User { get; set; }
         public DbSet<UserRole> UserRole { get; set; }
     }
