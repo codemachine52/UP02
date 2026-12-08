@@ -27,6 +27,8 @@ namespace WpfApp1.Windows
         List<Supplier> _suppliers = Core.Context?.Supplier.ToList();
         List<Manufacturer> _manufacturers = Core.Context?.Manufacturer.ToList();
 
+        bool _isPhotoReset = false;
+
         bool isNew = false;
         
         public ProductEditWindow(Product selectedProd)
@@ -35,12 +37,14 @@ namespace WpfApp1.Windows
             _product = selectedProd;
             LoadData();
             Title = "Редактирование товара";
+            DeleteProductButton.Visibility = Visibility.Visible;
         }
 
         public ProductEditWindow()
         {
             InitializeComponent();
             isNew = true;
+            _product = new Product();
             LoadData();
             Title = "Добавление нового товара";
         }
@@ -129,7 +133,9 @@ namespace WpfApp1.Windows
                 Filter = "Изображения (*.jpg, *.jpeg, *.png)|*.jpg;*.jpeg;*.png"
             };
 
-            if(dialogWindow.ShowDialog() == true)
+            _isPhotoReset = false;
+
+            if (dialogWindow.ShowDialog() == true)
             {
                 _selectedImagePath = dialogWindow.FileName;
                 try
@@ -165,6 +171,12 @@ namespace WpfApp1.Windows
 
         private void SaveProductImage()
         {
+            if (_isPhotoReset)
+            {
+                DeleteOldPhoto();
+                _product.Image = null;
+                return;
+            }
             if (String.IsNullOrWhiteSpace(_selectedImagePath)) return;
 
             string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
@@ -197,6 +209,7 @@ namespace WpfApp1.Windows
 
         private void ResetProductPhotoButton_Click(object sender, RoutedEventArgs e)
         {
+            _isPhotoReset = true;
             _selectedImagePath = null;
             ProdImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
         }
@@ -219,6 +232,7 @@ namespace WpfApp1.Windows
             catch (Exception ex)
             {
                 MessageBox.Show($"Произошла ошибка при сохранении данных: {ex.Message}", "Ошибка при сохранении данных", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (isNew) Core.Context.Product.Remove(_product);
             }
         }
 

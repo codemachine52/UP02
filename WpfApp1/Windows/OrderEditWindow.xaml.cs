@@ -32,6 +32,7 @@ namespace WpfApp1.Windows
             InitializeComponent();
             Title = "Добавление нового заказа";
             isNew = true;
+            _order = new Order();
             LoadData();
         }
 
@@ -41,6 +42,7 @@ namespace WpfApp1.Windows
             _order = selectedOrder;
             Title = "Редактирование заказа";
             LoadData();
+            DeleteOrderButton.Visibility = Visibility.Visible;
         }
 
         private void LoadComboBoxes()
@@ -88,7 +90,7 @@ namespace WpfApp1.Windows
                 OrderStatusCombo.SelectedItem == null || OrderUserCombo.SelectedItem == null || PVZCombo.SelectedItem == null
                 )
             {
-                MessageBox.Show("Ошибка сохранения данных о товаре. Проверьте правильность введенных данных! Убедитесь, что все поля заполнены, а в соответствующие поля введены числа.",
+                MessageBox.Show("Ошибка сохранения данных о заказе. Проверьте правильность введенных данных! Убедитесь, что все поля заполнены, а в соответствующие поля введены числа.",
                     "Ошибка сохранения данных", MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
@@ -127,7 +129,7 @@ namespace WpfApp1.Windows
                     MessageBox.Show($"Товар с артикулом: {article} не найден в базе данных", "Ошибка поиска товара", MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;
                 }
-                if (!int.TryParse(parts[i+1], out int count) || count < 0)
+                if (!int.TryParse(parts[i+1], out int count) || count <= 0)
                 {
                     MessageBox.Show("Ошибка преобразования количества! Проверьте введенные значения.", "Ошибка преобразования количества товара", MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;

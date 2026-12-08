@@ -12,11 +12,11 @@ namespace WpfApp1
         {
             get
             {
-                if (!Core.Context.OrderProduct.Any() || OrderProduct == null)
+                if (!OrderProduct.Any() || OrderProduct == null)
                 {
                     return string.Empty;
                 }
-                return string.Join(", ", OrderProduct.Select(op => $"{op?.Product.Article}, {op.CountProduct}"));
+                return string.Join(", ", OrderProduct.Select(op => $"{op?.Product?.Article}, {op.CountProduct}"));
             }
         }
     }

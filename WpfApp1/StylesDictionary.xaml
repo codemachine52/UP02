@@ -46,11 +46,11 @@
     </Style>
     <Style x:Key="BorderStyles" TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
-                <Setter Property="Background" Value="LightSkyBlue"></Setter>
-            </DataTrigger>
             <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
                 <Setter Property="Background" Value="{StaticResource DiscountColorBrush}"></Setter>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                <Setter Property="Background" Value="LightSkyBlue"></Setter>
             </DataTrigger>
         </Style.Triggers>
     </Style>

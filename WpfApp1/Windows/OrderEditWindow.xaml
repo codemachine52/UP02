@@ -32,7 +32,7 @@
         </ScrollViewer>
         <Grid Grid.Row="1">
         <Button x:Name="OrderSaveChangesButton"  HorizontalAlignment="Right" VerticalAlignment="Center" Content="Сохранить изменения" Margin="0,0,10,7" Click="OrderSaveChangesButton_Click"/>
-        <Button x:Name="DeleteOrderButton" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Удалить заказ" Margin="0,0,0,7" Click="DeleteOrderButton_Click"/>
+        <Button x:Name="DeleteOrderButton" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Удалить заказ" Margin="0,0,0,7" Click="DeleteOrderButton_Click" Visibility="Collapsed"/>
         <Button x:Name="BackButton" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Назад" Margin="10,0,0,7" Click="BackButton_Click"/>
         </Grid>
     </Grid>
