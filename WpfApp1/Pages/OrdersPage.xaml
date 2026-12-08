@@ -6,9 +6,76 @@
       xmlns:local="clr-namespace:WpfApp1.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrdersPage">
+      Title="Заказы">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+                <StackPanel HorizontalAlignment="Left" Grid.Column="0" Orientation="Horizontal" Margin="10,0">
+                    <Image Source="/Images/icon.png"/>
+                    <TextBlock Text="Наши игрушки" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="0,0,10,0" Orientation="Horizontal">
+                    <TextBlock x:Name="UserNameBox" Text="{Binding FullName}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" VerticalAlignment="Center" Margin="5,0,0,0" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Button x:Name="AddOrderButton" Grid.Row="1" Margin="5" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Добавить заказ" Click="AddOrderButton_Click" Visibility="Collapsed"></Button>
+
+        <ListView x:Name="OrdersList" Grid.Row="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="OrdersList_SelectionChanged">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Margin="10">
+                                <StackPanel>
+                                    <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Артикул заказа: "></Run>
+                                    <Run Text="{Binding OrderArticle, Mode=OneWay}"></Run>
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Статус заказа: "></Run>
+                                    <Run Text="{Binding StatusOrder.Name, Mode=OneWay}"></Run>
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Адрес пункта выдачи: "></Run>
+                                    <Run Text="{Binding PickUpPoint.Address, Mode=OneWay}"></Run>
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Дата оформления заказа: "></Run>
+                                    <Run Text="{Binding OrderDate, StringFormat='dd.MM.yyyy', Mode=OneWay}"></Run>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="10">
+                                <TextBlock TextAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap">
+                                <Run Text="Дата доставки:"></Run>
+                                <Run Text="{Binding DeliveryDate, StringFormat='dd.MM.yyyy', Mode=OneWay}"></Run>
+                                </TextBlock>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </Grid>
 </Page>

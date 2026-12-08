@@ -21,7 +21,7 @@ namespace WpfApp1
     
         public int ID { get; set; }
         public System.DateTime OrderDate { get; set; }
-        public System.DateTime DeliveryDate { get; set; }
+        public Nullable<System.DateTime> DeliveryDate { get; set; }
         public int PickUpPointID { get; set; }
         public int UserID { get; set; }
         public string Code { get; set; }

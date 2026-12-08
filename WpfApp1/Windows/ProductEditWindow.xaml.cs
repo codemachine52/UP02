@@ -21,7 +21,7 @@ namespace WpfApp1.Windows
     /// </summary>
     public partial class ProductEditWindow : Window
     {
-        Product _product = new Product();
+        Product _product = null;
         string _selectedImagePath = string.Empty;
         List<ProductCategory> _categories = Core.Context?.ProductCategory.ToList();
         List<Supplier> _suppliers = Core.Context?.Supplier.ToList();
@@ -48,7 +48,7 @@ namespace WpfApp1.Windows
         private void LoadData()
         {
             LoadComboBoxes();
-            if (_product != null)
+            if (!isNew)
             {
                 this.DataContext = _product;
                 try
@@ -235,6 +235,32 @@ namespace WpfApp1.Windows
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             this.Close(); //вызовет верхний метод закрытия, поэтому еще одно подтверждение выхода не нужно
+        }
+
+        private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.Context.OrderProduct.Any(op => op.ProductID == _product.ID))
+            {
+                MessageBox.Show("Нельзя удалить товар, который находится в заказе(ах).", "Запрет удаления товара", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var confirm = MessageBox.Show("Вы уверены, что хотите удалить товар?", "Запрос подтверждения", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm != MessageBoxResult.Yes)
+            {
+                return;
+            }
+            try
+            {
+                Core.Context.Product.Remove(_product);
+                Core.Context.SaveChanges();
+                DeleteOldPhoto();
+                MessageBox.Show("Товар успешно удален.", "Успешное удаление", MessageBoxButton.OK, MessageBoxImage.Information);
+                DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Произошла ошибка при удалении товара: {ex.Message}", "Ошибка при удалении", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

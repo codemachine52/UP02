@@ -66,6 +66,7 @@
     <Compile Include="Manufacturer.cs">
       <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\OrderPartial.cs" />
     <Compile Include="Models\ProductPartial.cs" />
     <Compile Include="Order.cs">
       <DependentUpon>ToysModel.tt</DependentUpon>
@@ -115,6 +116,9 @@
     <Compile Include="UserRole.cs">
       <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Windows\OrderEditWindow.xaml.cs">
+      <DependentUpon>OrderEditWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Windows\ProductEditWindow.xaml.cs">
       <DependentUpon>ProductEditWindow.xaml</DependentUpon>
     </Compile>
@@ -143,6 +147,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="StylesDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\OrderEditWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

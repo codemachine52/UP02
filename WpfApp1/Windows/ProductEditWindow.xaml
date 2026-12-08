@@ -46,7 +46,8 @@
                 <TextBox x:Name="ProductDescriptionBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
             </StackPanel>
         </ScrollViewer>
-        <Button x:Name="ProductSaveChangesButton" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Сохранить изменения" Margin="0,0,10,0" Click="ProductSaveChangesButton_Click"/>
-        <Button x:Name="BackButton" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Назад" Margin="10,0,0,0" Click="BackButton_Click"/>
+        <Button x:Name="ProductSaveChangesButton" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Сохранить изменения" Margin="0,0,10,5" Click="ProductSaveChangesButton_Click"/>
+        <Button x:Name="DeleteProductButton" HorizontalAlignment="Center" Margin="7,0,0,5" Grid.Row="1" Grid.Column="0" Content="Удалить товар" Click="DeleteProductButton_Click"/>
+        <Button x:Name="BackButton" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Назад" Margin="10,0,0,5" Click="BackButton_Click"/>
     </Grid>
 </Window>
