@@ -205,6 +205,7 @@
     <Resource Include="Images\8.png" />
     <Resource Include="Images\9.jpg" />
     <Resource Include="Images\Icon.png" />
+    <Content Include="db\shoes.sql" />
     <Content Include="ShoesModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ShoesModel.Context.cs</LastGenOutput>

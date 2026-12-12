@@ -20,7 +20,7 @@ namespace WpfApp1.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
-        User _user = null;
+        User _user = new User();
         public AuthPage()
         {
             InitializeComponent();
