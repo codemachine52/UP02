@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Title="ООО Обувь" Height="450" Width="800" MinHeight="400" MinWidth="700" Icon="/Images/Icon.png">
+        Title="ООО Обувь" Height="450" Width="800" MinHeight="400" MinWidth="755" Icon="/Images/Icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition></RowDefinition>

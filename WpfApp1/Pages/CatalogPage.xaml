@@ -11,22 +11,37 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
             <Grid>
                 <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="ООО Обувь" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                    <Image Source="/Images/Icon.png" HorizontalAlignment="Left"/>
+                    <Image Source="/Images/Icon.png" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBlock x:Name="UserNameBox" Text="{Binding FullName}" VerticalAlignment="Center" Margin="10"/>
                     <Button x:Name="LogoutButton" Content="Выйти из аккаунта" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10" Click="LogoutButton_Click" Visibility="Collapsed"/>
+                    <Button x:Name="OrdersButton" Content="Заказы" VerticalAlignment="Center" Margin="10" Click="OrdersButton_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </Grid>
         </Border>
-        <ListView x:Name="ProductsList" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
+
+        <Border Grid.Row="1" Margin="5" x:Name="ToolsBorder" Visibility="Collapsed">
+            <WrapPanel>
+                <TextBlock Text="Поиск: "/>
+                <TextBox x:Name="FindBox" MinWidth="200" TextChanged="FindBox_TextChanged"/>
+                <ComboBox x:Name="CountSortCombo" Margin="5,0,0,0" SelectionChanged="CountSortCombo_SelectionChanged">
+                    <ComboBoxItem Content="Без сортировки"></ComboBoxItem>
+                    <ComboBoxItem Content="Сортировка по цене (по возрастанию)"></ComboBoxItem>
+                    <ComboBoxItem Content="Сортировка по цене (по убыванию)"></ComboBoxItem>
+                </ComboBox>
+                <ComboBox x:Name="ManufacturerCombo" Margin="5,0,0,0" SelectedValuePath="ID" DisplayMemberPath="Name" SelectionChanged="ManufacturerCombo_SelectionChanged"></ComboBox>
+            </WrapPanel>
+        </Border>
+        <ListView ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ProductsList" Grid.Row="2" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="0,5" Style="{StaticResource DiscountBorder}">
@@ -37,7 +52,7 @@
                                 <ColumnDefinition Width="150"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                             <Border Grid.Column="0" Margin="10">
-                                <Image Source="{Binding Image, TargetNullValue='pack://application:,,,/Images/picture.png', FallbackValue='pack://application:,,,/Images/picture.png'}"></Image>
+                                <Image Source="{Binding ProductImage}"></Image>
                             </Border>
                             <Border Grid.Column="1" Margin="10,15">
                                 <StackPanel>
@@ -60,8 +75,8 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Цена: "/>
-                                        <TextBlock Text="{Binding Price}" Style="{StaticResource OldPrice}"/>
-                                        <TextBlock Text="{Binding TotalPrice}" Style="{StaticResource NewPrice}" Margin="10,0,0,0"/>
+                                        <TextBlock Text="{Binding Price, StringFormat='0.00'}" Style="{StaticResource OldPrice}"/>
+                                        <TextBlock Text="{Binding TotalPrice, StringFormat='0.00'}" Style="{StaticResource NewPrice}" Margin="10,0,0,0"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Единица измерения: "/>
