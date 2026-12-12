@@ -48,6 +48,10 @@ namespace WpfApp1
             {
                 BackButton.Visibility = Visibility.Visible;
             }
+            if (MainFrame.Content is Page currentPage)
+            {
+                this.Title = currentPage.Title;
+            }
         }
     }
 }

@@ -45,11 +45,14 @@
         <Setter Property="Padding" Value="5"></Setter>
     </Style>
 
-    <Style TargetType="Border" x:Key="DiscountBorder">
+    <Style x:Key="DiscountBorder" TargetType="Border" >
         <Setter Property="Background" Value="{StaticResource MainColorBrush}"></Setter>
         <Style.Triggers>
             <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
                 <Setter Property="Background" Value="{StaticResource DiscountColorBrush}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                <Setter Property="Background" Value="LightSkyBlue"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>

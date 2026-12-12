@@ -26,7 +26,7 @@ namespace WpfApp1
         {
             get
             {
-                if(!OrderProduct.Any() || OrderProduct == null)
+                if(OrderProduct == null || !OrderProduct.Any())
                 {
                     return string.Empty;
                 }

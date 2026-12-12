@@ -53,16 +53,11 @@ namespace WpfApp1
                 return Discount > 0;
             }
         }
-        public string TotalPrice
+        public decimal TotalPrice
         {
             get
             {
-                if(Discount > 0)
-                {
-                    var newPrice = Price - (Price * ((decimal)Discount / 100));
-                    return newPrice.ToString();
-                }
-                return string.Empty;
+                return Price - (Price * ((decimal)Discount / 100m));
             }
         }
         public BitmapImage ProductImage
@@ -91,6 +86,13 @@ namespace WpfApp1
                     catch { }
                 }
                 return new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
+            }
+        }
+        public bool IsOutOfStock
+        {
+            get
+            {
+                return Quantity == 0;
             }
         }
     }

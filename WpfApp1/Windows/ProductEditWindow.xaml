@@ -5,48 +5,53 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Windows"
         mc:Ignorable="d"
-        Title="ProductEditWindow" Height="450" Width="800">
+        Title="Добавление/редактирование товара" Icon="/Images/Icon.png" Height="550" Width="850" MinHeight="450" MinWidth="750" WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250"></ColumnDefinition>
-            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition></RowDefinition>
-            <RowDefinition Height="35"></RowDefinition>
+            <RowDefinition/>
+            <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
+
         <StackPanel Grid.Column="0" Grid.Row="0" Margin="10">
-            <Image x:Name="ProdImage" Source="{Binding ProductImage}"></Image>
-            <Button x:Name="ChangeProductPhotoButton" Margin="15" Content="Выбрать фото" HorizontalAlignment="Center" Click="ChangeProductPhotoButton_Click"/>
-            <Button x:Name="ResetProductPhotoButton" Margin="15" Content="Сброс фото" HorizontalAlignment="Center" Click="ResetProductPhotoButton_Click"/>
+            <Image x:Name="ProdImage" MaxHeight="200" Source="{Binding ProductImage}"/>
+            <Button x:Name="ChangeProductPhotoButton" Margin="15,15,15,5" Content="Выбрать фото" HorizontalAlignment="Center" Click="ChangeProductPhotoButton_Click"/>
+            <Button x:Name="ResetProductPhotoButton" Margin="15,5,15,15" Content="Сброс фото" HorizontalAlignment="Center" Click="ResetProductPhotoButton_Click"/>
         </StackPanel>
 
-        <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Visible" Margin="10,0,0,0" Grid.Column="1" Grid.Row="0">
-            <StackPanel Margin="0,10,0,0">
+        <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Visible" Margin="10,0,10,0" Grid.Column="1" Grid.Row="0">
+            <StackPanel Margin="0,10,0,10">
+                <TextBlock x:Name="ProductIdLabel" Text="ID товара:" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductIdBox" Margin="0,5,0,10" IsReadOnly="True" Background="#EEEEEE"/>
                 <TextBlock Text="Введите артикул товара:" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductArticleBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,10,0,0" Text="Введите наименование товара" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductNameBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,10,0,0" Text="Введите единицу измерения товара" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductUnitBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,10,0,0" Text="Введите цену товара" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductPriceBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,10,0,0" Text="Выберите поставщика" HorizontalAlignment="Center"/>
-                <ComboBox x:Name="SupplierCombo" Margin="0,10,0,0" DisplayMemberPath="Name" SelectedValuePath="ID"/>
-                <TextBlock Margin="0,10,0,0" Text="Выберите производителя" HorizontalAlignment="Center"/>
-                <ComboBox x:Name="ManufacturerCombo" Margin="0,10,0,0" DisplayMemberPath="Name" SelectedValuePath="ID"/>
-                <TextBlock Margin="0,10,0,0" Text="Выберите категорию" HorizontalAlignment="Center"/>
-                <ComboBox x:Name="CategoryCombo" Margin="0,10,0,0" DisplayMemberPath="Name" SelectedValuePath="ID"/>
-                <TextBlock Margin="0,10,0,0" Text="Введите скидку на товар" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductDiscountBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,10,0,0" Text="Введите количество товара на складе" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductQuantityBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,10,0,0" Text="Введите описание товара" HorizontalAlignment="Center"/>
-                <TextBox x:Name="ProductDescriptionBox" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                <TextBox x:Name="ProductArticleBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
+                <TextBlock Text="Введите наименование товара:" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductNameBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
+                <TextBlock Text="Введите единицу измерения товара:" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductUnitBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
+                <TextBlock Text="Введите цену товара:" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductPriceBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
+                <TextBlock Text="Выберите поставщика:" HorizontalAlignment="Center"/>
+                <ComboBox x:Name="SupplierCombo" Margin="0,5,0,10" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                <TextBlock Text="Выберите производителя:" HorizontalAlignment="Center"/>
+                <ComboBox x:Name="ManufacturerCombo" Margin="0,5,0,10" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                <TextBlock Text="Выберите категорию:" HorizontalAlignment="Center"/>
+                <ComboBox x:Name="CategoryCombo" Margin="0,5,0,10" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                <TextBlock Text="Введите скидку на товар (0–100):" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductDiscountBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
+                <TextBlock Text="Введите количество товара на складе:" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductQuantityBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
+                <TextBlock Text="Введите описание товара:" HorizontalAlignment="Center"/>
+                <TextBox x:Name="ProductDescriptionBox" Margin="0,5,0,10" TextWrapping="Wrap" MinHeight="60" AcceptsReturn="True"/>
             </StackPanel>
         </ScrollViewer>
-        <Button x:Name="ProductSaveChangesButton" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Сохранить изменения" Margin="0,0,10,5" Click="ProductSaveChangesButton_Click"/>
-        <Button x:Name="DeleteProductButton" HorizontalAlignment="Center" Margin="7,0,0,5" Grid.Row="1" Grid.Column="0" Content="Удалить товар" Click="DeleteProductButton_Click" Visibility="Collapsed"/>
+
         <Button x:Name="BackButton" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Назад" Margin="10,0,0,5" Click="BackButton_Click"/>
+        <Button x:Name="DeleteProductButton" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Удалить товар" Margin="0,0,10,5" Click="DeleteProductButton_Click" Visibility="Collapsed"/>
+        <Button x:Name="ProductSaveChangesButton" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Сохранить изменения" Margin="0,0,10,5" Click="ProductSaveChangesButton_Click"/>
     </Grid>
 </Window>
