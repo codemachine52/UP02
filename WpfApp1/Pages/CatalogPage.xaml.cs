@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp1.Windows;
 
 namespace WpfApp1.Pages
 {
@@ -48,6 +49,10 @@ namespace WpfApp1.Pages
                     ToolsBorder.Visibility = Visibility.Visible;
                     CountSortCombo.SelectedIndex = 0;
                     LoadComboBoxes();
+                    if(_user.RoleID == 1)
+                    {
+                        AddProductButton.Visibility = Visibility.Visible;
+                    }
                 }
             }
         }
@@ -121,6 +126,42 @@ namespace WpfApp1.Pages
         private void FindBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateProducts();
+        }
+
+        private void RefreshProducts()
+        {
+            products = Core.Context.Product.ToList();
+            UpdateProducts();
+        }
+
+        private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if(_user == null || _user.RoleID != 1)
+            {
+                ProductsList.SelectedItem = null;
+                return;
+            }
+
+            if(ProductsList.SelectedItem == null || !(ProductsList.SelectedItem is Product selectedProduct))
+            {
+                return;
+            }
+
+            ProductsList.SelectedItem = null;
+            var editWindow = new ProductEditWindow(selectedProduct);
+            if(editWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
+        }
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            var addWindow = new ProductEditWindow();
+            if (addWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
         }
     }
 }
