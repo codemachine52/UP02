@@ -1,65 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
 namespace WpfApp1
 {
     public partial class Product
     {
-        public string ManufacturerName
-        {
-            get
-            {
-                return Manufacturer?.Name;
-            }
-        }
-        public string SupplierName
-        {
-            get
-            {
-                return Supplier?.Name;
-            }
-        }
-        public string CategoryName
-        {
-            get
-            {
-                return CategoryType?.Name;
-            }
-        }
-        public int Quantity
-        {
-            get
-            {
-                return ProductSize?.Sum(ps=> ps.Count) ?? 0;
-            }
-        }
-        public bool HasBigDiscount
-        {
-            get
-            {
-                return Discount > 15;
-            }
-        }
-        public bool HasDiscount
-        {
-            get
-            {
-                return Discount > 0;
-            }
-        }
-        public decimal TotalPrice
-        {
-            get
-            {
-                return Price - (Price * ((decimal)Discount / 100m));
-            }
-        }
+        public string ManufacturerName => Manufacturer?.Name;
+        public string SupplierName => Supplier?.Name;
+        public string CategoryName => CategoryType?.Name;
+        public int Quantity => ProductSize?.Sum(ps => ps.Count) ?? 0;
+        public bool HasBigDiscount => Discount > 15;
+        public bool HasDiscount => Discount > 0;
+        public bool IsOutOfStock => Quantity == 0;
+        public decimal TotalPrice => Price - (Price * ((decimal)Discount / 100m));
+
         public BitmapImage ProductImage
         {
             get
@@ -71,28 +27,41 @@ namespace WpfApp1
 
                     if (File.Exists(imagePath))
                     {
-                        BitmapImage image = new BitmapImage();
-                        image.BeginInit();
-                        image.CacheOption = BitmapCacheOption.OnLoad;
-                        image.UriSource = new Uri(imagePath);
-                        image.EndInit();
-
-                        return image;
+                        try
+                        {
+                            BitmapImage image = new BitmapImage();
+                            image.BeginInit();
+                            image.CacheOption = BitmapCacheOption.OnLoad;
+                            image.UriSource = new Uri(imagePath);
+                            image.EndInit();
+                            return image;
+                        }
+                        catch { }
                     }
+
                     try
                     {
-                        return new BitmapImage(new Uri($"pack://application:,,,/Images/{cleanPath.Replace('\\', '/')}"));
+                        string packPath = cleanPath.Replace('\\', '/');
+                        if (!packPath.StartsWith("Images/", StringComparison.OrdinalIgnoreCase))
+                        {
+                            packPath = "Images/" + packPath;
+                        }
+                        return new BitmapImage(new Uri($"pack://application:,,,/{packPath}"));
                     }
                     catch { }
                 }
+
+                string fallbackDisk = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png");
+                if (File.Exists(fallbackDisk))
+                {
+                    BitmapImage fb = new BitmapImage();
+                    fb.BeginInit();
+                    fb.CacheOption = BitmapCacheOption.OnLoad;
+                    fb.UriSource = new Uri(fallbackDisk);
+                    fb.EndInit();
+                    return fb;
+                }
                 return new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
-            }
-        }
-        public bool IsOutOfStock
-        {
-            get
-            {
-                return Quantity == 0;
             }
         }
     }

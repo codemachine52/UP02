@@ -10,89 +10,97 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"></RowDefinition>
-            <RowDefinition Height="Auto"></RowDefinition>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
+
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
             <Grid>
                 <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="ООО Обувь" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                    <Image Source="/Images/Icon.png" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Image Source="/Images/Icon.png" Height="40" Margin="10,0,5,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="ООО Обувь" VerticalAlignment="Center" Margin="5,0,0,0" FontWeight="Bold"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBlock x:Name="UserNameBox" Text="{Binding FullName}" VerticalAlignment="Center" Margin="10"/>
-                    <Button x:Name="LogoutButton" Content="Выйти из аккаунта" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10" Click="LogoutButton_Click" Visibility="Collapsed"/>
-                    <Button x:Name="OrdersButton" Content="Заказы" VerticalAlignment="Center" Margin="10" Click="OrdersButton_Click" Visibility="Collapsed"/>
+                    <Button x:Name="CalcPurchaseButton" Content="Расчет закупки" VerticalAlignment="Center" Margin="5" Click="CalcPurchaseButton_Click" Visibility="Collapsed"/>
+                    <Button x:Name="OrdersButton" Content="Заказы" VerticalAlignment="Center" Margin="5" Click="OrdersButton_Click" Visibility="Collapsed"/>
+                    <Button x:Name="LogoutButton" Content="Выйти из аккаунта" VerticalAlignment="Center" Margin="5,5,10,5" Click="LogoutButton_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </Grid>
         </Border>
 
         <Border Grid.Row="1" Margin="5" x:Name="ToolsBorder" Visibility="Collapsed">
             <WrapPanel>
-                <TextBlock Text="Поиск: " Margin="5"/>
+                <TextBlock Text="Поиск: " VerticalAlignment="Center" Margin="5"/>
                 <TextBox x:Name="FindBox" MinWidth="200" TextChanged="FindBox_TextChanged" TextWrapping="Wrap" Margin="5"/>
                 <ComboBox x:Name="CountSortCombo" Margin="5" SelectionChanged="CountSortCombo_SelectionChanged">
-                    <ComboBoxItem Content="Без сортировки"></ComboBoxItem>
-                    <ComboBoxItem Content="Сортировка по цене (по возрастанию)"></ComboBoxItem>
-                    <ComboBoxItem Content="Сортировка по цене (по убыванию)"></ComboBoxItem>
+                    <ComboBoxItem Content="Без сортировки"/>
+                    <ComboBoxItem Content="Сортировка по цене (по возрастанию)"/>
+                    <ComboBoxItem Content="Сортировка по цене (по убыванию)"/>
+                    <ComboBoxItem Content="Сортировка по количеству (по возрастанию)"/>
+                    <ComboBoxItem Content="Сортировка по количеству (по убыванию)"/>
                 </ComboBox>
-                <ComboBox x:Name="ManufacturerCombo" Margin="5" SelectedValuePath="ID" DisplayMemberPath="Name" SelectionChanged="ManufacturerCombo_SelectionChanged"></ComboBox>
+                <ComboBox x:Name="ManufacturerCombo" Margin="5" SelectedValuePath="ID" DisplayMemberPath="Name" SelectionChanged="ManufacturerCombo_SelectionChanged"/>
                 <Button x:Name="AddProductButton" Content="Добавить товар" Margin="5" Click="AddProductButton_Click" Visibility="Collapsed"/>
             </WrapPanel>
         </Border>
+
         <ListView ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ProductsList" Grid.Row="2" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch" SelectionChanged="ProductsList_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="0,5" Style="{StaticResource DiscountBorder}">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="150"></ColumnDefinition>
-                                <ColumnDefinition></ColumnDefinition>
-                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="140"/>
                             </Grid.ColumnDefinitions>
                             <Border Grid.Column="0" Margin="10">
-                                <Image Source="{Binding ProductImage}"></Image>
+                                <Image MaxHeight="140" Source="{Binding ProductImage}"/>
                             </Border>
-                            <Border Grid.Column="1" Margin="10,15">
+                            <Border Grid.Column="1" Margin="10,12">
                                 <StackPanel>
-                                    <TextBlock TextWrapping="Wrap">
-                                        <Run Text="{Binding CategoryName, Mode=OneWay}"></Run>
-                                        <Run Text=" | "></Run>
+                                    <TextBlock TextWrapping="Wrap" FontWeight="Bold" Margin="0,2">
+                                        <Run Text="{Binding CategoryName, Mode=OneWay}"/>
+                                        <Run Text=" | "/>
                                         <Run Text="{Binding Name, Mode=OneWay}"/>
                                     </TextBlock>
-                                    <TextBlock TextWrapping="Wrap">
-                                        <Run Text="Описание: "></Run>
-                                        <Run Text="{Binding Description}"></Run>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2">
+                                        <Run Text="Описание: "/>
+                                        <Run Text="{Binding Description, Mode=OneWay}"/>
                                     </TextBlock>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Производитель: "/>
-                                        <TextBlock Text="{Binding ManufacturerName}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Поставщик: "/>
-                                        <TextBlock Text="{Binding SupplierName}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2">
+                                        <Run Text="Производитель: "/>
+                                        <Run Text="{Binding ManufacturerName, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2">
+                                        <Run Text="Поставщик: "/>
+                                        <Run Text="{Binding SupplierName, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <WrapPanel Margin="0,2">
                                         <TextBlock Text="Цена: "/>
                                         <TextBlock Text="{Binding Price, StringFormat='0.00'}" Style="{StaticResource OldPrice}"/>
-                                        <TextBlock Text="{Binding TotalPrice, StringFormat='0.00'}" Style="{StaticResource NewPrice}" Margin="10,0,0,0"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Единица измерения: "/>
-                                        <TextBlock Text="{Binding UnitOfMeasure}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Количество на складе: "/>
-                                        <TextBlock x:Name="ProductQuantityText" Text="{Binding Quantity}"/>
-                                    </StackPanel>
+                                        <TextBlock Text="{Binding TotalPrice, StringFormat='0.00'}" Style="{StaticResource NewPrice}" Margin="8,0,0,0"/>
+                                    </WrapPanel>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2">
+                                        <Run Text="Единица измерения: "/>
+                                        <Run Text="{Binding UnitOfMeasure, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2">
+                                        <Run Text="Количество на складе: "/>
+                                        <Run Text="{Binding Quantity, Mode=OneWay}"/>
+                                    </TextBlock>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="2">
+                            <Border Grid.Column="2" Margin="5">
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Text="Действующая скидка:"/>
-                                    <TextBlock Text="{Binding Discount}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Действующая скидка:" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    <TextBlock HorizontalAlignment="Center" Margin="0,3,0,0">
+                                        <Run Text="{Binding Discount, Mode=OneWay}"/>
+                                        <Run Text="%"/>
+                                    </TextBlock>
                                 </StackPanel>
                             </Border>
                         </Grid>
